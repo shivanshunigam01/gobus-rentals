@@ -5,8 +5,6 @@ import { Button } from "@/components/ui/button";
 import { MapPin, ArrowRight } from "lucide-react";
 import { COMPANY } from "@/lib/company";
 import { fleetImages, heroBackgroundVideos } from "@/lib/media";
-import { TravelStickers } from "@/components/brand/TravelStickers";
-import { FloatingEmojiDecor } from "@/components/brand/FloatingEmojiDecor";
 import { GlowBookingButton } from "@/components/motion/GlowBookingButton";
 
 /**
@@ -211,8 +209,6 @@ export function HeroSection() {
         ) : null}
 
         <div className="absolute inset-0 bg-gradient-to-r from-foreground/85 via-foreground/60 to-foreground/30" />
-        <TravelStickers variant="hero" />
-        <FloatingEmojiDecor variant="hero" />
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-14 pt-20 sm:px-6 sm:pb-16 sm:pt-24 lg:px-8">
