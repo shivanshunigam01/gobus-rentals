@@ -61,18 +61,17 @@ function StepBox({ n, title, state, summary, onEdit, children }: Readonly<{ n: n
   );
 }
 
-/** Bus / tempo booking never lists cars. Car booking only lists cars. */
-const BUS_TABS = [
+/** /book offers every vehicle type — cars, tempo/Urbania, and buses. */
+const KIND_TABS = [
   { key: "all", label: "All" },
+  { key: "car", label: "Cars" },
   { key: "van", label: "Tempo & Urbania" },
   { key: "bus", label: "Buses" },
 ] as const;
-type Kind = "all" | "car" | "van" | "bus";
+type Kind = (typeof KIND_TABS)[number]["key"];
 
 const kindOf = (v: QuotedVehicle): Exclude<Kind, "all"> =>
   v.category === "cab" && v.seatsMax < 9 ? "car" : v.seatsMax <= 26 && v.category !== "coach" ? "van" : "bus";
-
-const isCarGroup = (group?: string) => group === "car" || group === "car-service";
 
 export function BookTrip({ search }: Readonly<{ search: BookSearch }>) {
   const id = useId();
@@ -96,7 +95,7 @@ export function BookTrip({ search }: Readonly<{ search: BookSearch }>) {
   });
   const [step, setStep] = useState<1 | 2 | 3>(search.from && search.to && search.date ? 2 : 1);
   const [vehicleSlug, setVehicleSlug] = useState(search.vehicle ?? "");
-  const [kind, setKind] = useState<Kind>(search.cat === "car" ? "car" : search.cat === "bus" ? "all" : "all");
+  const [kind, setKind] = useState<Kind>(search.cat === "car" ? "car" : search.cat === "bus" ? "bus" : "all");
   const [person, setPerson] = useState({ name: "", phone: "", email: "", notes: "" });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -115,7 +114,6 @@ export function BookTrip({ search }: Readonly<{ search: BookSearch }>) {
   // TripSearch sends cat=bus|car as a kind shortcut — those are not catalog category slugs.
   const kindShortcut = search.cat === "bus" || search.cat === "car" ? search.cat : undefined;
   const category = kindShortcut ? undefined : catalog?.categories.find((c) => c.slug === search.cat);
-  const carTrip = kindShortcut === "car" || isCarGroup(category?.group);
   const quoteOnly = category?.bookingMode === "quote";
   const pax = Number(trip.pax) || 0;
 
@@ -142,19 +140,15 @@ export function BookTrip({ search }: Readonly<{ search: BookSearch }>) {
   const chosen = vehicles.find((v) => v.slug === vehicleSlug);
   const list = useMemo(() => {
     const rows = vehicles.filter((v) => {
-      // Never offer a vehicle that cannot seat the group.
+      // Hide options that cannot seat the group — they stay available under a smaller passenger count.
       if (pax > 0 && v.seatsMax < pax) return false;
-      const k = kindOf(v);
-      if (carTrip) return k === "car";
-      // Bus / tempo booking: cars stay out of the list.
-      if (k === "car") return false;
       if (kind === "all") return true;
-      return k === kind;
+      return kindOf(v) === kind;
     });
     return [...rows].sort((a, b) => a.seatsMax - b.seatsMax);
-  }, [vehicles, kind, pax, carTrip]);
-  const biggest = Math.max(0, ...vehicles.filter((v) => (carTrip ? kindOf(v) === "car" : kindOf(v) !== "car")).map((v) => v.seatsMax));
-  const showKindTabs = !category && !carTrip;
+  }, [vehicles, kind, pax]);
+  const biggest = Math.max(0, ...vehicles.map((v) => v.seatsMax));
+  const showKindTabs = !category;
 
   const go = (n: 1 | 2 | 3) => {
     setError("");
@@ -163,7 +157,7 @@ export function BookTrip({ search }: Readonly<{ search: BookSearch }>) {
   };
   const set = (patch: Partial<Trip>) => setTrip((t) => ({ ...t, ...patch }));
 
-  const requestLabel = chosen?.name ?? category?.name ?? (carTrip ? "Car" : "Bus");
+  const requestLabel = chosen?.name ?? category?.name ?? (kind === "car" ? "Car" : "Bus");
 
   /** The toast is seen at once; the text by the button stays until the next try. */
   const fail = (message: string) => {
@@ -323,7 +317,7 @@ export function BookTrip({ search }: Readonly<{ search: BookSearch }>) {
               ) : null}
               {showKindTabs ? (
                 <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Filter vehicles">
-                  {BUS_TABS.map((t) => (
+                  {KIND_TABS.map((t) => (
                     <button key={t.key} type="button" aria-pressed={kind === t.key} onClick={() => setKind(t.key)} className={cn("min-h-10 rounded-lg border px-4 text-sm font-semibold", kind === t.key ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-foreground hover:border-primary")}>
                       {t.label}
                     </button>
@@ -349,9 +343,7 @@ export function BookTrip({ search }: Readonly<{ search: BookSearch }>) {
                   <li className="p-4 text-muted-foreground">
                     {pax > biggest && biggest > 0
                       ? `No single vehicle seats ${pax} people. Send a group request and we will arrange multiple vehicles.`
-                      : carTrip
-                        ? "No cars match this trip right now. Send a request and we will help."
-                        : "No bus or tempo matches this filter. Try “All”, or send a request and we will help."}
+                      : "No vehicle in this list. Try “All”, or send a request and we will help."}
                   </li>
                 ) : null}
               </ul>
