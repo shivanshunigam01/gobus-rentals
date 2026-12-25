@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { panelPage, panelStatePadding } from "@/lib/panel-page";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/admin/drivers")({
   component: AdminDrivers,
@@ -12,7 +13,7 @@ function AdminDrivers() {
     queryKey: ["admin-drivers"],
     queryFn: () => api<{ items: Array<Record<string, unknown>>; pagination: { total: number } }>("/api/admin/drivers"),
   });
-  if (isLoading) return <div className={`${panelStatePadding} text-sm text-muted-foreground`}>Loading…</div>;
+  if (isLoading) return <PageLoader />;
   if (error) return <div className={`${panelStatePadding} text-sm text-destructive`}>{(error as Error).message}</div>;
   const rows = data?.items ?? [];
   return (

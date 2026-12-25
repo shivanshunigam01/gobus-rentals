@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/dialog";
 import { api } from "@/lib/api";
 import { panelPage, panelStatePadding } from "@/lib/panel-page";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/vendor/leads")({
   component: VendorLeads,
@@ -27,6 +28,9 @@ type LeadRow = {
   from: string;
   to: string;
   date: string;
+  time?: string;
+  returnDate?: string;
+  notes?: string;
   passengers: number;
   bus: string;
   purpose: string;
@@ -86,7 +90,7 @@ function VendorLeads() {
     Rejected: "bg-destructive/20 text-destructive",
   };
 
-  if (isLoading) return <div className={`${panelStatePadding} text-sm text-muted-foreground`}>Loading leads…</div>;
+  if (isLoading) return <PageLoader label="Loading leads…" />;
   if (error) return <div className={`${panelStatePadding} text-sm text-destructive`}>{(error as Error).message}</div>;
 
   const leads = data?.leads ?? [];
@@ -113,18 +117,19 @@ function VendorLeads() {
                   </div>
                   <p className="text-sm text-foreground">{l.from} → {l.to}</p>
                   <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground mt-1">
-                    <span>📅 {l.date}</span>
+                    <span>📅 {l.date}{l.time ? `, ${l.time}` : ""}{l.returnDate ? ` (return ${l.returnDate})` : ""}</span>
                     <span>👥 {l.passengers} passengers</span>
                     <span>🚌 {l.bus}</span>
                     <span>🎯 {l.purpose}</span>
                   </div>
+                  {l.notes ? <p className="mt-2 text-xs text-muted-foreground">Note: {l.notes}</p> : null}
                 </div>
                 <div className="flex gap-2 flex-wrap">
                   <Button variant="outline" size="sm" className="gap-1" type="button" onClick={() => setViewLead(l)}><Eye className="w-3.5 h-3.5" /> View</Button>
                   {(l.status === "New" || l.status === "Open") && (
                     <>
                       <Button size="sm" className="gap-1" type="button" onClick={() => setQuoteLead(l)}><MessageSquareQuote className="w-3.5 h-3.5" /> Send Quote</Button>
-                      <Button variant="outline" size="sm" className="gap-1 text-destructive" type="button" disabled={rejectMut.isPending} onClick={() => rejectMut.mutate(l.id)}><X className="w-3.5 h-3.5" /> Reject</Button>
+                      <Button variant="outline" size="sm" className="gap-1 text-destructive" type="button" disabled={rejectMut.isPending} loading={rejectMut.isPending} onClick={() => rejectMut.mutate(l.id)}><X className="w-3.5 h-3.5" /> Reject</Button>
                     </>
                   )}
                   {l.status === "Quoted" && (
@@ -190,7 +195,7 @@ function VendorLeads() {
           </DialogHeader>
           <div className="space-y-3 py-2">
             <div className="space-y-2">
-              <Label>Total price (₹)</Label>
+              <Label>Total price before GST (₹)</Label>
               <Input type="number" value={amount} onChange={(e) => setAmount(e.target.value)} required />
             </div>
             <div className="space-y-2">
@@ -204,7 +209,7 @@ function VendorLeads() {
           </div>
           <DialogFooter>
             <Button variant="outline" type="button" onClick={() => setQuoteLead(null)}>Cancel</Button>
-            <Button type="button" disabled={quoteMut.isPending || !amount} onClick={() => quoteMut.mutate()}>Submit quote</Button>
+            <Button type="button" disabled={quoteMut.isPending || !amount} loading={quoteMut.isPending} onClick={() => quoteMut.mutate()}>Submit quote</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

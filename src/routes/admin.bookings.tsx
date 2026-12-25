@@ -10,6 +10,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { api } from "@/lib/api";
 import { panelPage, panelStatePadding } from "@/lib/panel-page";
 import { ResponsiveTable } from "@/components/ui/responsive-table";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/admin/bookings")({
   component: AdminBookings,
@@ -21,6 +22,8 @@ type B = {
   customerEmail?: string;
   customerPhone?: string;
   vendor: string;
+  source?: "quote" | "instant";
+  vendorId?: string | null;
   company?: string | null;
   vehicle?: string;
   route: string;
@@ -66,6 +69,8 @@ function label(s: string) {
   return displayOpts.find((o) => o.v === s)?.l ?? s;
 }
 
+const bookingsNeedOperator = (rows?: B[]) => !!rows?.some((b) => b.source === "instant");
+
 function AdminBookings() {
   const qc = useQueryClient();
   const [q, setQ] = useState("");
@@ -108,6 +113,21 @@ function AdminBookings() {
     onError: (e: Error) => toast.error(e.message),
   });
 
+  const vendorsQ = useQuery({
+    queryKey: ["admin-active-vendors"],
+    queryFn: () => api<{ vendors: { id: string; name: string; status: string }[] }>("/api/admin/vendors"),
+    enabled: bookingsNeedOperator(data?.bookings),
+  });
+  const assignMut = useMutation({
+    mutationFn: ({ id, vendorId }: { id: string; vendorId: string }) =>
+      api("/api/admin/bookings/" + id, { method: "PATCH", body: JSON.stringify({ vendorId }) }),
+    onSuccess: () => {
+      toast.success("Operator assigned and informed");
+      qc.invalidateQueries({ queryKey: ["admin-bookings"] });
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
   const payoutMut = useMutation({
     mutationFn: ({ id, action }: { id: string; action: "hold" | "release" }) =>
       api("/api/admin/bookings/" + id + "/payout-override", {
@@ -121,7 +141,7 @@ function AdminBookings() {
     onError: (e: Error) => toast.error(e.message),
   });
 
-  if (isLoading) return <div className={`${panelStatePadding} text-sm text-muted-foreground`}>Loading…</div>;
+  if (isLoading) return <PageLoader />;
   if (error) return <div className={`${panelStatePadding} text-sm text-destructive`}>{(error as Error).message}</div>;
 
   const bookings = data?.bookings ?? [];
@@ -176,7 +196,24 @@ function AdminBookings() {
                   <div className="text-[10px] text-muted-foreground">{b.customerPhone || b.customerEmail}</div>
                 </td>
                 <td className="px-4 py-3">
-                  <div>{b.vendor}</div>
+                  {b.source === "instant" && !["completed", "cancelled"].includes(b.status) ? (
+                    <select
+                      aria-label="Operator"
+                      className={`h-9 w-40 rounded-md border bg-background px-2 text-xs ${b.vendor === "Not assigned" ? "border-amber-500" : "border-border"}`}
+                      value={b.vendorId ?? ""}
+                      disabled={assignMut.isPending}
+                      onChange={(e) => e.target.value && assignMut.mutate({ id: b.id, vendorId: e.target.value })}
+                    >
+                      <option value="">Assign operator…</option>
+                      {(vendorsQ.data?.vendors ?? []).filter((v) => v.status === "Active" || v.id === b.vendorId).map((v) => (
+                        <option key={v.id} value={v.id}>
+                          {v.name}
+                        </option>
+                      ))}
+                    </select>
+                  ) : (
+                    <div>{b.vendor}</div>
+                  )}
                   {b.company ? <div className="text-[10px] text-muted-foreground">{b.company}</div> : null}
                 </td>
                 <td className="px-4 py-3 text-muted-foreground">
@@ -240,7 +277,7 @@ function AdminBookings() {
             <DialogTitle>Booking detail {viewId ? `· ${viewId.slice(-8)}` : ""}</DialogTitle>
           </DialogHeader>
           {detailQ.isLoading ? (
-            <p className="text-sm text-muted-foreground">Loading…</p>
+            <PageLoader compact />
           ) : detail ? (
             <div className="space-y-4 text-sm">
               <div className="grid gap-3 sm:grid-cols-2">

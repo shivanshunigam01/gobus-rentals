@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Building2 } from "lucide-react";
 import { api } from "@/lib/api";
 import { panelPage } from "@/lib/panel-page";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/vendor/profile")({
   component: VendorProfile,
@@ -20,7 +21,7 @@ type VendorDoc = {
   gstNumber?: string;
   panNumber?: string;
   status?: string;
-  operatingCities?: string[];
+  operatingCities?: string;
 };
 
 type UserDoc = { name?: string; email?: string; phone?: string };
@@ -47,7 +48,7 @@ function VendorProfile() {
     if (data?.vendor) {
       setCompanyName(data.vendor.companyName ?? "");
       setAddress(data.vendor.address ?? "");
-      setOperatingCities((data.vendor.operatingCities ?? []).join(", "));
+      setOperatingCities(data.vendor.operatingCities ?? "");
     }
   }, [data]);
 
@@ -71,7 +72,7 @@ function VendorProfile() {
 
       <div className="bg-card rounded-xl border border-border p-4 sm:p-6 space-y-6">
         {isLoading ? (
-          <p className="text-sm text-muted-foreground">Loading…</p>
+          <PageLoader compact />
         ) : error ? (
           <p className="text-sm text-destructive">{(error as Error).message}</p>
         ) : (
@@ -129,7 +130,7 @@ function VendorProfile() {
                   <Input value={data?.vendor?.panNumber ?? ""} disabled className="opacity-80" />
                 </div>
               </div>
-              <Button size="lg" type="submit" disabled={mut.isPending}>{mut.isPending ? "Saving…" : "Save Changes"}</Button>
+              <Button size="lg" type="submit" disabled={mut.isPending} loading={mut.isPending}>{mut.isPending ? "Saving…" : "Save Changes"}</Button>
             </form>
           </>
         )}

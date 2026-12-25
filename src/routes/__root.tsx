@@ -6,10 +6,11 @@ import appCss from "../styles.css?url";
 import { queryClient } from "@/lib/query-client";
 import { Toaster } from "@/components/ui/sonner";
 import { StickyLeadBar } from "@/components/seo/StickyLeadBar";
+import { ChatLauncher } from "@/components/site/ChatLauncher";
 import { ThemeProvider } from "@/lib/theme";
 import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_TWITTER_HANDLE, absoluteUrl } from "@/lib/site";
 import { organizationSchema, websiteSchema } from "@/lib/seo/schemas";
-import { SITE_LOGO_PATH } from "@/lib/brand";
+import { ActivityBar } from "@/components/ActivityBar";
 
 function NotFoundComponent() {
   return (
@@ -40,11 +41,11 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: `Kartar Travels — Luxury bus rental across North India | ${SITE_NAME}` },
+      { title: "Luxury Bus Rental by Kartar Travels" },
       {
         name: "description",
         content:
-          "Kartar Travels Private Limited — Volvo, Mercedes-Benz, seater & sleeper buses. Chandigarh, Delhi, Punjab, Haryana, Himachal & North India. Compare quotes and book with GST-transparent pricing.",
+          "Buses, tempo travellers, Urbania and taxis with driver across India. See the fare with GST and book online.",
       },
       { name: "author", content: "Kartar Travels Private Limited" },
       {
@@ -52,19 +53,19 @@ export const Route = createRootRoute({
         content:
           "bus rental India, luxury bus hire, bus hire online, Volvo bus rental, wedding bus rental, corporate bus hire, tempo traveller booking, group travel bus, bus rental Delhi, bus rental Mumbai, Luxury Bus Rental",
       },
-      { property: "og:title", content: "Kartar Travels — Premium bus rental marketplace" },
+      { property: "og:title", content: "Luxury Bus Rental by Kartar Travels" },
       {
         property: "og:description",
         content:
-          "Trusted luxury bus rentals since 2018. Safe, reliable travel across North India at competitive prices with clear GST on every booking.",
+          "Buses, tempo travellers, Urbania and taxis with driver across India.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: absoluteUrl("/") },
-      { property: "og:image", content: DEFAULT_OG_IMAGE },
+      { property: "og:image", content: absoluteUrl(DEFAULT_OG_IMAGE) },
       { property: "og:locale", content: "en_IN" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: SITE_TWITTER_HANDLE },
-      { name: "twitter:image", content: DEFAULT_OG_IMAGE },
+      { name: "twitter:image", content: absoluteUrl(DEFAULT_OG_IMAGE) },
       { "script:ld+json": organizationSchema() },
       { "script:ld+json": websiteSchema() },
     ],
@@ -84,12 +85,13 @@ export const Route = createRootRoute({
       },
       {
         rel: "icon",
-        type: "image/svg+xml",
-        href: SITE_LOGO_PATH,
+        type: "image/png",
+        sizes: "192x192",
+        href: "/favicon.png",
       },
       {
         rel: "apple-touch-icon",
-        href: SITE_LOGO_PATH,
+        href: "/favicon.png",
       },
       {
         rel: "stylesheet",
@@ -122,6 +124,7 @@ function RootShell({ children }: Readonly<{ children: React.ReactNode }>) {
 
 function RootComponent() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isPanel = /^\/(admin|vendor|customer|b2b|agent)(\/|$)/.test(pathname);
   const hideSticky =
     /^\/admin(\/|$)/.test(pathname) ||
     /^\/vendor(\/|$)/.test(pathname) ||
@@ -135,11 +138,13 @@ function RootComponent() {
   return (
     <ThemeProvider>
       <QueryClientProvider client={queryClient}>
+        <ActivityBar />
         <div id="main-content" className={hideSticky ? "" : "pb-16 md:pb-0 min-h-screen"}>
           <Outlet />
         </div>
         {!hideSticky ? <StickyLeadBar /> : null}
-        <Toaster richColors position="top-center" />
+        {!isPanel ? <ChatLauncher raised={!hideSticky} /> : null}
+        <Toaster richColors closeButton position="top-center" />
       </QueryClientProvider>
     </ThemeProvider>
   );

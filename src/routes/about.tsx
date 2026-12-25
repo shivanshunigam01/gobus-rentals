@@ -6,7 +6,6 @@ import { COMPANY } from "@/lib/company";
 import { SITE_LOGO_PATH } from "@/lib/brand";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { INDIAN_CITIES } from "@/data/indian-cities";
 import { fleetImages } from "@/lib/media";
 import { Building2, CalendarRange, CheckCircle2, Headset, MapPin, MessageCircle, Phone, ShieldCheck, Users } from "lucide-react";
 import { buildPageMeta } from "@/lib/seo/buildMeta";
@@ -15,7 +14,7 @@ export const Route = createFileRoute("/about")({
   component: AboutPage,
   head: () =>
     buildPageMeta({
-      title: `About ${COMPANY.legalName} | Best Bus Rental Service in India Since 2018`,
+      title: `About ${COMPANY.legalName} | Bus Rental in India Since 2018`,
       description: `${COMPANY.legalName} — trusted tempo traveller & luxury bus rental service since 2018. Verified drivers, sanitized vehicles, affordable bus hire across India. Know our story.`,
       path: "/about",
       keywords: "about Kartar Travels, best bus rental service India, luxury bus rental company, tempo traveller service provider, trusted bus hire India",
@@ -33,7 +32,7 @@ function AboutPage() {
     {
       year: "2020",
       title: "Pan-India expansion",
-      detail: "Expanded to high-demand intercity and event routes across Delhi NCR, Mumbai, Bengaluru, Jaipur, Hyderabad, Pune and 400+ cities across India.",
+      detail: "Expanded to high-demand intercity and event routes across Delhi NCR, Mumbai, Bengaluru, Jaipur, Hyderabad, Pune and other cities across India.",
       icon: MapPin,
     },
     {
@@ -69,7 +68,7 @@ function AboutPage() {
               <p className="text-foreground/90 leading-relaxed text-base sm:text-lg">{COMPANY.about}</p>
               <div className="grid grid-cols-2 gap-3 mt-6">
                 <div className="rounded-xl border border-border bg-card p-4">
-                  <p className="text-2xl font-display font-bold text-primary">{INDIAN_CITIES.length}+</p>
+                  <p className="text-2xl font-display font-bold text-primary">All India</p>
                   <p className="text-xs text-muted-foreground">City pages covered</p>
                 </div>
                 <div className="rounded-xl border border-border bg-card p-4">
@@ -130,7 +129,7 @@ function AboutPage() {
             <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-foreground">Where we operate in India</h2>
               <Badge variant="outline" className="text-xs">
-                {INDIAN_CITIES.length}+ city routes indexed
+                All India city routes indexed
               </Badge>
             </div>
 
@@ -162,8 +161,8 @@ function AboutPage() {
                   <p className="text-[11px] text-muted-foreground">Since</p>
                 </div>
                 <div className="rounded-lg border border-border bg-muted/30 px-3 py-2 text-center">
-                  <p className="text-lg font-bold text-foreground">{INDIAN_CITIES.length}+</p>
-                  <p className="text-[11px] text-muted-foreground">City pages</p>
+                  <p className="text-lg font-bold text-foreground">All India</p>
+                  <p className="text-[11px] text-muted-foreground">Service area</p>
                 </div>
                 <div className="rounded-lg border border-border bg-muted/30 px-3 py-2 text-center">
                   <p className="text-lg font-bold text-foreground">{COMPANY.gstPercentage}%</p>
@@ -174,7 +173,7 @@ function AboutPage() {
 
             <div className="grid md:grid-cols-3 gap-4">
               {[
-                { title: "Verified Drivers & Operators", icon: ShieldCheck, text: "Onboarded partners with profile checks, sanitized vehicles & quality standards. Trusted by 10,000+ travelers." },
+                { title: "Verified Drivers & Operators", icon: ShieldCheck, text: "Onboarded partners with profile checks, sanitized vehicles & quality standards." },
                 { title: "Best Bus Rental Price", icon: CheckCircle2, text: `Affordable bus hire with clear GST ${gstText} shown before confirmation — no hidden charges.` },
                 { title: "All Group Travel Needs", icon: Headset, text: "Tempo traveller booking, mini bus on rent, luxury bus rental for weddings, corporate travel & outstation trips." },
               ].map((item) => (

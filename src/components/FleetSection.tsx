@@ -21,7 +21,7 @@ const fleetItems = [
   {
     title: "26 Seater AC Bus Rental",
     seats: "26",
-    desc: "Ideal for corporate travel, school trips & office outings — best bus rental price per km",
+    desc: "Ideal for corporate travel, school trips & office outings",
     ac: true,
     image: fleetCardImages[2],
     alt: "26 seater AC bus rental India — affordable bus hire for corporate travel",

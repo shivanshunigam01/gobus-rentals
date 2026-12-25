@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { api } from "@/lib/api";
 import { panelPage, panelStatePadding } from "@/lib/panel-page";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/vendor/drivers")({
   component: VendorDrivers,
@@ -31,7 +32,7 @@ function VendorDrivers() {
     onError: (e: Error) => toast.error(e.message),
   });
 
-  if (isLoading) return <div className={`${panelStatePadding} text-sm text-muted-foreground`}>Loading…</div>;
+  if (isLoading) return <PageLoader />;
   if (error) return <div className={`${panelStatePadding} text-sm text-destructive`}>{(error as Error).message}</div>;
 
   return (
@@ -75,13 +76,13 @@ function VendorDrivers() {
           <div className="space-y-3">
             {(["name", "phone", "licenseNumber", "email"] as const).map((k) => (
               <div key={k} className="space-y-1">
-                <Label className="capitalize">{k}</Label>
+                <Label>{{ name: "Name", phone: "Mobile number", licenseNumber: "Licence number", email: "Email (optional)" }[k]}</Label>
                 <Input value={form[k]} onChange={(e) => setForm((f) => ({ ...f, [k]: e.target.value }))} />
               </div>
             ))}
           </div>
           <DialogFooter>
-            <Button type="button" disabled={create.isPending || !form.name || !form.phone} onClick={() => create.mutate()}>
+            <Button type="button" disabled={create.isPending || !form.name || !form.phone} loading={create.isPending} onClick={() => create.mutate()}>
               Save
             </Button>
           </DialogFooter>

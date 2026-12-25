@@ -4,31 +4,241 @@
   "outputDirectory": "dist",
   "headers": [
     {
-      "source": "/sitemap.xml",
-      "headers": [
-        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=86400" }
-      ]
-    },
-    {
       "source": "/robots.txt",
       "headers": [
-        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=86400" }
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, s-maxage=86400"
+        }
       ]
     },
     {
       "source": "/(admin|vendor|customer|b2b)(/.*)?",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
-    }
-  ],
-  "routes": [
-    {
-      "handle": "filesystem"
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     },
     {
-      "src": "/(.*)",
-      "dest": "/index.html"
+      "source": "/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/volvo-bus-rental",
+      "destination": "/luxury-bus-rental/volvo-b8r",
+      "permanent": true
+    },
+    {
+      "source": "/luxury-coach-rental",
+      "destination": "/luxury-bus-rental",
+      "permanent": true
+    },
+    {
+      "source": "/volvo-buses-rental",
+      "destination": "/luxury-bus-rental/volvo-b8r",
+      "permanent": true
+    },
+    {
+      "source": "/force-urbania-rental",
+      "destination": "/urbania-rental",
+      "permanent": true
+    },
+    {
+      "source": "/cab-rental",
+      "destination": "/local-taxi-rental",
+      "permanent": true
+    },
+    {
+      "source": "/muv-rental",
+      "destination": "/premium-muv-group-taxi",
+      "permanent": true
+    },
+    {
+      "source": "/hatchback-rental",
+      "destination": "/hatchback-taxi",
+      "permanent": true
+    },
+    {
+      "source": "/corporate-shuttle-rental",
+      "destination": "/employee-transportation-services",
+      "permanent": true
+    },
+    {
+      "source": "/airport-shuttle-rental",
+      "destination": "/airport-transfer-services",
+      "permanent": true
+    },
+    {
+      "source": "/kavaratti",
+      "destination": "/locations",
+      "permanent": true
+    },
+    {
+      "source": "/kavaratti-bus-rental",
+      "destination": "/locations",
+      "permanent": true
+    },
+    {
+      "source": "/large-coach-rental",
+      "destination": "/luxury-bus-rental",
+      "permanent": true
+    },
+    {
+      "source": "/bus-with-washroom-rental",
+      "destination": "/luxury-bus-rental",
+      "permanent": true
+    },
+    {
+      "source": "/mercedes-coach-rental",
+      "destination": "/luxury-bus-rental/mercedes-coach",
+      "permanent": true
+    },
+    {
+      "source": "/bharatbenz-bus-rental",
+      "destination": "/luxury-bus-rental/bharatbenz-bus",
+      "permanent": true
+    },
+    {
+      "source": "/toyota-minibus-rental",
+      "destination": "/mini-bus-rental",
+      "permanent": true
+    },
+    {
+      "source": "/isuzu-bus-rental",
+      "destination": "/mini-bus-rental",
+      "permanent": true
+    },
+    {
+      "source": "/mitsubishi-bus-rental",
+      "destination": "/mini-bus-rental",
+      "permanent": true
+    },
+    {
+      "source": "/motorhome-rental",
+      "destination": "/group-tour-travel-bus-rental",
+      "permanent": true
+    },
+    {
+      "source": "/innova-crysta-rental",
+      "destination": "/suv-taxi/innova-crysta",
+      "permanent": true
+    },
+    {
+      "source": "/employee-shuttle-rental",
+      "destination": "/employee-transportation-services",
+      "permanent": true
+    },
+    {
+      "source": "/sedan-rental",
+      "destination": "/sedan-taxi",
+      "permanent": true
+    },
+    {
+      "source": "/suv-rental",
+      "destination": "/suv-taxi",
+      "permanent": true
+    },
+    {
+      "source": "/kavaratti/rental/:type",
+      "destination": "/locations",
+      "permanent": true
+    },
+    {
+      "source": "/:city/rental/volvo-bus",
+      "destination": "/luxury-bus-rental/:city/volvo-b8r",
+      "permanent": true
+    },
+    {
+      "source": "/:city/rental/mercedes-coach",
+      "destination": "/luxury-bus-rental/:city/mercedes-coach",
+      "permanent": true
+    },
+    {
+      "source": "/:city/rental/bharatbenz-bus",
+      "destination": "/luxury-bus-rental/:city/bharatbenz-bus",
+      "permanent": true
+    },
+    {
+      "source": "/:city/rental/luxury-bus",
+      "destination": "/luxury-bus-rental/:city",
+      "permanent": true
+    },
+    {
+      "source": "/:city/rental/large-coach",
+      "destination": "/luxury-bus-rental/:city",
+      "permanent": true
+    },
+    {
+      "source": "/:city/rental/bus-with-washroom",
+      "destination": "/luxury-bus-rental/:city",
+      "permanent": true
+    },
+    {
+      "source": "/:city/rental/mini-bus",
+      "destination": "/mini-bus-rental/:city",
+      "permanent": true
+    },
+    {
+      "source": "/:city/rental/toyota-minibus",
+      "destination": "/mini-bus-rental/:city",
+      "permanent": true
+    },
+    {
+      "source": "/:city/rental/isuzu-bus",
+      "destination": "/mini-bus-rental/:city",
+      "permanent": true
+    },
+    {
+      "source": "/:city/rental/mitsubishi-bus",
+      "destination": "/mini-bus-rental/:city",
+      "permanent": true
+    },
+    {
+      "source": "/:city/rental/tempo-traveller",
+      "destination": "/tempo-traveller-rental/:city",
+      "permanent": true
+    },
+    {
+      "source": "/:city/rental/motorhome",
+      "destination": "/group-tour-travel-bus-rental/:city",
+      "permanent": true
+    },
+    {
+      "source": "/bus-rental",
+      "destination": "/locations",
+      "permanent": true
+    },
+    {
+      "source": "/bus-rental/:city",
+      "destination": "/:city",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/sitemap.xml",
+      "destination": "https://api.luxurybusrental.in/api/public/sitemap.xml"
+    },
+    {
+      "source": "/sitemaps/:name",
+      "destination": "https://api.luxurybusrental.in/api/public/sitemaps/:name"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/_shell.html"
     }
   ]
 }

@@ -1,21 +1,14 @@
 /**
- * Shared list of public indexable URL paths for sitemap generation and static prerender.
+ * Pages built as ready HTML at deploy time. Everything else opens through the app shell.
+ * The sitemap is served live by the API, so cities and vehicles added in the admin panel
+ * reach Google without a new deploy (see "rewrites" in vercel.json).
  */
-import { INDIAN_CITIES } from "../src/data/indian-cities.ts";
-import { listBusTypeSlugs } from "../src/data/bus-type-pages.ts";
-import { BUS_TYPE_ROUTES } from "../src/data/city-bus-type-routes.ts";
-import {
-  BLOG_SEED_SLUGS,
-  CORPORATE_SLUGS,
-  INDUSTRY_SLUGS,
-  SERVICE_CITY_SLUGS,
-  SERVICE_SLUGS,
-  VEHICLE_RENTAL_SLUGS,
-} from "../src/data/platform-slugs.ts";
+import { BLOG_SEED_SLUGS, CORPORATE_SLUGS, INDUSTRY_SLUGS, SERVICE_CITY_SLUGS, SERVICE_SLUGS } from "../src/data/platform-slugs.ts";
 
 const STATIC_PATHS = [
   "/",
   "/book",
+  "/locations",
   "/about",
   "/contact",
   "/blog",
@@ -24,70 +17,26 @@ const STATIC_PATHS = [
   "/industries",
   "/bus-rental-guides",
   "/bus-types-for-hire",
-  "/bus-rental",
   "/policies/refund-cancellation",
   "/sitemap",
-] as const;
+  ...SERVICE_SLUGS.map((s) => `/services/${s}`),
+  ...CORPORATE_SLUGS.map((s) => `/corporate/${s}`),
+  ...INDUSTRY_SLUGS.map((s) => `/industries/${s}`),
+  ...BLOG_SEED_SLUGS.map((s) => `/blog/${s}`),
+  ...SERVICE_CITY_SLUGS.map((s) => `/${s}-bus-rental-guide`),
+];
 
-export type PublicPathOptions = {
-  /** Include /:city/rental/:busType URLs (large — sitemap only by default). */
-  includeCityRentals?: boolean;
-  /** Extra paths from API (programmatic SEO pages). */
-  apiPaths?: string[];
-};
-
-export function collectPublicPaths(options: PublicPathOptions = {}): string[] {
-  const { includeCityRentals = false, apiPaths = [] } = options;
-  const seen = new Set<string>();
-
-  const add = (path: string) => {
-    if (!path || path.includes("?") || path.includes("#")) return;
-    const normalized = path.startsWith("/") ? path : `/${path}`;
-    if (
-      normalized.startsWith("/admin") ||
-      normalized.startsWith("/vendor") ||
-      normalized.startsWith("/customer") ||
-      normalized.startsWith("/b2b") ||
-      normalized.startsWith("/login") ||
-      normalized.startsWith("/signup")
-    ) {
-      return;
-    }
-    seen.add(normalized);
-  };
-
-  for (const p of STATIC_PATHS) add(p);
-
-  if (apiPaths.length) {
-    for (const p of apiPaths) add(p);
-  } else {
-    for (const slug of SERVICE_SLUGS) add(`/services/${slug}`);
-    for (const slug of CORPORATE_SLUGS) add(`/corporate/${slug}`);
-    for (const slug of INDUSTRY_SLUGS) add(`/industries/${slug}`);
-    for (const slug of BLOG_SEED_SLUGS) add(`/blog/${slug}`);
-    for (const slug of VEHICLE_RENTAL_SLUGS) add(`/${slug}-rental`);
-  }
-
-  for (const c of INDIAN_CITIES) {
-    add(`/${c.slug}-bus-rental`);
-    add(`/${c.slug}`);
-    if (includeCityRentals) {
-      for (const bt of BUS_TYPE_ROUTES) add(`/${c.slug}/rental/${bt.slug}`);
+/** Category and popular city pages come from the API. A slow or offline API never blocks the build. */
+export async function collectPrerenderPaths(apiUrl = ""): Promise<string[]> {
+  let fromApi: string[] = [];
+  if (apiUrl) {
+    try {
+      const res = await fetch(`${apiUrl.replace(/\/$/, "")}/api/public/catalog/prerender-paths`, { signal: AbortSignal.timeout(15_000) });
+      if (res.ok) fromApi = ((await res.json()) as { paths?: string[] }).paths ?? [];
+      else console.warn(`[prerender] API answered ${res.status}; building fixed pages only`);
+    } catch (e) {
+      console.warn(`[prerender] API not reachable (${e instanceof Error ? e.message : e}); building fixed pages only`);
     }
   }
-
-  for (const slug of SERVICE_CITY_SLUGS) add(`/${slug}-bus-rental-guide`);
-  for (const slug of listBusTypeSlugs()) add(`/${slug}`);
-
-  return [...seen];
-}
-
-/** Paths to prerender at build time (keeps Vercel builds fast). */
-export function collectPrerenderPaths(apiPaths: string[] = []): string[] {
-  return collectPublicPaths({ includeCityRentals: false, apiPaths });
-}
-
-/** Full sitemap URL list including city × bus-type rental pages. */
-export function collectSitemapPaths(apiPaths: string[] = []): string[] {
-  return collectPublicPaths({ includeCityRentals: true, apiPaths });
+  return [...new Set([...STATIC_PATHS, ...fromApi])];
 }

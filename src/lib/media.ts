@@ -3,20 +3,20 @@
  * Hero clips live under `public/videos/`.
  */
 export const fleetImages = {
-  coachFrontMountain: "/images/fleet/coach-front-mountain.png",
-  coachGoldenHour: "/images/fleet/coach-golden-hour.png",
-  coachMountainRoad: "/images/fleet/coach-mountain-road.png",
-  coachDepotLine: "/images/fleet/coach-depot-line.png",
-  coachSeatsReclining: "/images/fleet/coach-seats-reclining.png",
-  coachInteriorSemiSleeper: "/images/fleet/coach-interior-semi-sleeper.png",
-  busInteriorOverheadRacks: "/images/fleet/bus-interior-overhead-racks.png",
-  vanUrbaniaFront: "/images/fleet/van-urbania-front.png",
-  vanTravellerSide: "/images/fleet/van-traveller-side.png",
-  vanInteriorAisle: "/images/fleet/van-interior-aisle.png",
-  cityNightBus: "/images/fleet-26-seater-ac-bus.png",
-  executiveSedan: "/images/fleet/van-traveller-side.png",
-  executiveSuv: "/images/fleet/van-urbania-front.png",
-  mountainScenic: "/images/fleet/coach-mountain-road.png",
+  coachFrontMountain: "/images/site/coach-hills.webp",
+  coachGoldenHour: "/images/site/coach-taj.webp",
+  coachMountainRoad: "/images/site/coach-night.webp",
+  coachDepotLine: "/images/fleet-40-seater-luxury-bus.webp",
+  coachSeatsReclining: "/images/site/coach-seats.webp",
+  coachInteriorSemiSleeper: "/images/site/coach-interior.webp",
+  busInteriorOverheadRacks: "/images/fleet/bus-interior-overhead-racks.webp",
+  vanUrbaniaFront: "/images/fleet/van-urbania-front.webp",
+  vanTravellerSide: "/images/fleet/van-traveller-side.webp",
+  vanInteriorAisle: "/images/fleet/van-interior-aisle.webp",
+  cityNightBus: "/images/fleet-26-seater-ac-bus.webp",
+  executiveSedan: "/images/fleet/van-traveller-side.webp",
+  executiveSuv: "/images/fleet/van-urbania-front.webp",
+  mountainScenic: "/images/site/coach-night.webp",
 } as const;
 
 /** Rotating fleet card images for seat-class sections. */
@@ -33,13 +33,13 @@ export const fleetCardImages = [
 
 /** Home gallery mosaic — coach / van / route atmosphere. */
 export const galleryImages = {
-  charterHero: "/images/gallery-charter-hero.png",
-  recliningSeats: "/images/gallery-reclining-seats.png",
-  scenicMountainRoad: "/images/gallery-scenic-mountain-road.png",
-  luxurySunset: "/images/gallery-luxury-sunset.png",
-  spaciousCabin: "/images/gallery-spacious-minibus-cabin.png",
-  miniBusAirport: "/images/gallery-mini-bus-airport-city.png",
-  volvoHillRoutes: "/images/gallery-volvo-hill-routes.png",
+  charterHero: "/images/gallery-charter-hero.webp",
+  recliningSeats: "/images/gallery-reclining-seats.webp",
+  scenicMountainRoad: "/images/gallery-scenic-mountain-road.webp",
+  luxurySunset: "/images/gallery-luxury-sunset.webp",
+  spaciousCabin: "/images/gallery-spacious-minibus-cabin.webp",
+  miniBusAirport: "/images/gallery-mini-bus-airport-city.webp",
+  volvoHillRoutes: "/images/gallery-volvo-hill-routes.webp",
 } as const;
 
 /** Hero background clips under `public/videos/` — played in order, then repeat from the first. */

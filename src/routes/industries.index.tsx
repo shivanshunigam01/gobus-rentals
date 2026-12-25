@@ -6,6 +6,7 @@ import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { fetchServices } from "@/lib/api/content";
 import { buildPageMeta } from "@/lib/seo/buildMeta";
 import { COMPANY } from "@/lib/company";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/industries/")({
   component: IndustriesHub,
@@ -37,7 +38,7 @@ function IndustriesHub() {
           <p className="text-muted-foreground mb-8 max-w-2xl">
             Sector-specific mobility programs with GPS fleets, shift support, and pan-India coverage.
           </p>
-          {isLoading && <p>Loading…</p>}
+          {isLoading && <PageLoader compact />}
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {data.map((p) => (
               <Link

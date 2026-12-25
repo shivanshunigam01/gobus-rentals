@@ -27,7 +27,9 @@ export type PageMetaInput = {
  */
 export function buildPageMeta(input: PageMetaInput) {
   const url = absoluteUrl(input.path);
-  const ogImage = input.ogImage || DEFAULT_OG_IMAGE;
+  const ogPath = input.ogImage || DEFAULT_OG_IMAGE;
+  // WhatsApp, Facebook and Google need the full address of the picture.
+  const ogImage = /^https?:/.test(ogPath) ? ogPath : absoluteUrl(ogPath);
   const usingDefaultOg = !input.ogImage || input.ogImage === DEFAULT_OG_IMAGE;
   const ogW = input.ogImageWidth ?? (usingDefaultOg ? DEFAULT_OG_IMAGE_WIDTH : undefined);
   const ogH = input.ogImageHeight ?? (usingDefaultOg ? DEFAULT_OG_IMAGE_HEIGHT : undefined);

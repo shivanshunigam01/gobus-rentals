@@ -190,7 +190,7 @@ function B2BRegister() {
                 <Button type="button" variant="outline" className="gap-2" onClick={() => setStep(1)}>
                   <ArrowLeft className="h-4 w-4" /> Back
                 </Button>
-                <Button type="submit" className="flex-1" disabled={mut.isPending}>
+                <Button type="submit" className="flex-1" disabled={mut.isPending} loading={mut.isPending}>
                   {mut.isPending ? "Submitting…" : "Create corporate account"}
                 </Button>
               </div>

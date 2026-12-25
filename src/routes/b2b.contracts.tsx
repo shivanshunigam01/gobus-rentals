@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { panelPage, panelStatePadding } from "@/lib/panel-page";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/b2b/contracts")({
   component: B2BContracts,
@@ -22,7 +23,7 @@ function B2BContracts() {
         }>;
       }>("/api/b2b/contracts"),
   });
-  if (isLoading) return <div className={`${panelStatePadding} text-sm text-muted-foreground`}>Loading…</div>;
+  if (isLoading) return <PageLoader />;
   if (error) return <div className={`${panelStatePadding} text-sm text-destructive`}>{(error as Error).message}</div>;
 
   return (

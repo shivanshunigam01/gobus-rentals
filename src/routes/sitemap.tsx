@@ -1,14 +1,22 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { INDIAN_CITIES } from "@/data/indian-cities";
-import { listBusTypeSlugs } from "@/data/bus-type-pages";
 import { listServiceCitySlugs } from "@/data/service-city-pages";
 import { CORPORATE_SLUGS, INDUSTRY_SLUGS, SERVICE_SLUGS } from "@/data/platform-slugs";
+import { GROUP_LABELS, catalogQuery, citiesQuery, type CategoryGroup } from "@/lib/catalog";
+import { queryClient } from "@/lib/query-client";
 import { buildPageMeta } from "@/lib/seo/buildMeta";
 import { absoluteUrl } from "@/lib/site";
 
 export const Route = createFileRoute("/sitemap")({
+  loader: async () => {
+    const [catalog, cities] = await Promise.all([
+      queryClient.ensureQueryData(catalogQuery).catch(() => undefined),
+      queryClient.ensureQueryData(citiesQuery).catch(() => undefined),
+    ]);
+    return { catalog, total: cities?.length ?? 0, cities: cities?.filter((c) => c.featured) };
+  },
   component: HtmlSitemapPage,
   head: () =>
     buildPageMeta({
@@ -19,9 +27,9 @@ export const Route = createFileRoute("/sitemap")({
 });
 
 function HtmlSitemapPage() {
-  const topCities = INDIAN_CITIES.slice(0, 24);
+  const initial = Route.useLoaderData();
+  const { data: catalog } = useQuery({ ...catalogQuery, initialData: initial.catalog });
   const serviceCities = listServiceCitySlugs().slice(0, 12);
-  const busTypes = listBusTypeSlugs();
 
   return (
     <div className="min-h-screen bg-background">
@@ -41,7 +49,7 @@ function HtmlSitemapPage() {
               {[
                 ["/", "Home"],
                 ["/book", "Book a bus"],
-                ["/bus-rental", "Bus rental hub"],
+                ["/locations", "All cities"],
                 ["/bus-types-for-hire", "Bus types for hire"],
                 ["/bus-rental-guides", "Bus rental guides"],
                 ["/blog", "Blog"],
@@ -82,33 +90,31 @@ function HtmlSitemapPage() {
             </ul>
           </section>
 
-          <section className="mb-10">
-            <h2 className="text-lg font-semibold mb-3">Bus types</h2>
-            <ul className="grid sm:grid-cols-2 gap-2 text-sm">
-              {busTypes.map((slug) => (
-                <li key={slug}>
-                  <Link to="/$seoSlug" params={{ seoSlug: slug }} className="text-primary hover:underline">
-                    {slug.replace(/-/g, " ")}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
+          {(Object.keys(GROUP_LABELS) as CategoryGroup[]).map((group) => (
+            <section key={group} className="mb-10">
+              <h2 className="text-lg font-semibold mb-3">{GROUP_LABELS[group]}</h2>
+              <ul className="grid sm:grid-cols-2 gap-2 text-sm">
+                {(catalog?.categories ?? []).filter((c) => c.group === group).map((c) => (
+                  <li key={c.slug}>
+                    <Link to={`/${c.slug}` as never} className="text-primary hover:underline">{c.name}</Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
 
           <section className="mb-10">
-            <h2 className="text-lg font-semibold mb-3">City bus rental</h2>
+            <h2 className="text-lg font-semibold mb-3">Popular cities</h2>
             <ul className="grid sm:grid-cols-2 md:grid-cols-3 gap-2 text-sm">
-              {topCities.map((c) => (
+              {(initial.cities ?? []).map((c) => (
                 <li key={c.slug}>
-                  <Link to="/$seoSlug" params={{ seoSlug: `${c.slug}-bus-rental` }} className="text-primary hover:underline">
-                    {c.name}
-                  </Link>
+                  <Link to={`/${c.slug}` as never} className="text-primary hover:underline">{c.name}</Link>
                 </li>
               ))}
             </ul>
-            <p className="text-xs text-muted-foreground mt-3">
-              Showing 24 of {INDIAN_CITIES.length} cities — see XML sitemap for the full list.
-            </p>
+            <Link to="/locations" className="mt-3 inline-block text-sm font-semibold text-primary hover:underline">
+              See all {initial.total || ""} cities
+            </Link>
           </section>
 
           <section>

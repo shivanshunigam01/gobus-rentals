@@ -10,6 +10,7 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "
 import { api } from "@/lib/api";
 import { getToken } from "@/lib/auth-storage";
 import { panelPage, panelStatePadding } from "@/lib/panel-page";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/admin/payouts")({
   component: AdminPayouts,
@@ -73,7 +74,7 @@ function AdminPayouts() {
     URL.revokeObjectURL(url);
   };
 
-  if (isLoading) return <div className={`${panelStatePadding} text-sm text-muted-foreground`}>Loading…</div>;
+  if (isLoading) return <PageLoader />;
   if (error) return <div className={`${panelStatePadding} text-sm text-destructive`}>{(error as Error).message}</div>;
 
   return (

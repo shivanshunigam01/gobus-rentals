@@ -11,6 +11,7 @@ import { Plus, Edit, Trash2 } from "lucide-react";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { api } from "@/lib/api";
 import { panelPage, panelStatePadding } from "@/lib/panel-page";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/admin/faqs")({
   component: AdminFaqs,
@@ -80,7 +81,7 @@ function AdminFaqs() {
   });
 
   return (
-    <div className={panelPage}>
+    <div className={panelPage.standard}>
       <div className="flex justify-between items-center mb-6 gap-3 flex-wrap">
         <div>
           <h1 className="text-2xl font-bold">Site FAQs</h1>
@@ -96,7 +97,7 @@ function AdminFaqs() {
           <Plus className="w-4 h-4" /> Add FAQ
         </Button>
       </div>
-      {isLoading && <p className={panelStatePadding}>Loading…</p>}
+      {isLoading && <PageLoader compact />}
       <div className="space-y-2">
         {(data?.items || []).map((row) => {
           const id = String(row._id || row.id);

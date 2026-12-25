@@ -13,6 +13,7 @@ import { api } from "@/lib/api";
 import { panelPage, panelStatePadding } from "@/lib/panel-page";
 import { slugify } from "@/lib/slugify";
 import type { BlogPost } from "@/lib/api/content";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/admin/blogs")({
   component: AdminBlogs,
@@ -136,7 +137,7 @@ function AdminBlogs() {
     list.includes(id) ? list.filter((x) => x !== id) : [...list, id];
 
   return (
-    <div className={panelPage}>
+    <div className={panelPage.standard}>
       <div className="flex justify-between mb-6 gap-3 flex-wrap">
         <div>
           <h1 className="text-2xl font-bold">Blog Posts</h1>
@@ -152,7 +153,7 @@ function AdminBlogs() {
           <Plus className="w-4 h-4" /> New post
         </Button>
       </div>
-      {isLoading && <p className={panelStatePadding}>Loading…</p>}
+      {isLoading && <PageLoader compact />}
       <div className="space-y-2">
         {(data?.items || []).map((row) => {
           const id = String(row._id || row.id);

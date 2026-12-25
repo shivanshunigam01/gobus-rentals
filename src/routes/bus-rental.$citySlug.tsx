@@ -1,16 +1,8 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
-import { getCityBySlug } from "@/data/indian-cities";
 
+/** Old address; each city now has its own page at /{city}. */
 export const Route = createFileRoute("/bus-rental/$citySlug")({
   beforeLoad: ({ params }) => {
-    if (!getCityBySlug(params.citySlug)) {
-      throw redirect({ to: "/bus-rental" });
-    }
-    throw redirect({
-      to: "/$seoSlug",
-      params: { seoSlug: `${params.citySlug}-bus-rental` },
-      replace: true,
-    });
+    throw redirect({ to: "/$seoSlug", params: { seoSlug: params.citySlug }, statusCode: 301, replace: true });
   },
-  component: () => null,
 });

@@ -5,6 +5,7 @@ import { IndianRupee, TrendingUp, Clock, Percent, ClipboardList } from "lucide-r
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
 import { panelPage, panelStatePadding } from "@/lib/panel-page";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/vendor/earnings")({
   component: VendorEarnings,
@@ -59,7 +60,7 @@ function VendorEarnings() {
     onError: (e: Error) => toast.error(e.message),
   });
 
-  if (isLoading) return <div className={`${panelStatePadding} text-sm text-muted-foreground`}>Loading…</div>;
+  if (isLoading) return <PageLoader />;
   if (error) return <div className={`${panelStatePadding} text-sm text-destructive`}>{(error as Error).message}</div>;
 
   const transactions = data?.transactions ?? [];
@@ -71,7 +72,7 @@ function VendorEarnings() {
           <h1 className="font-display text-2xl font-bold text-foreground mb-1">Earnings Dashboard</h1>
           <p className="text-muted-foreground text-sm">Track your revenue and pending payouts</p>
         </div>
-        <Button type="button" disabled={requestPayout.isPending} onClick={() => requestPayout.mutate()}>
+        <Button type="button" disabled={requestPayout.isPending} loading={requestPayout.isPending} onClick={() => requestPayout.mutate()}>
           Request payout
         </Button>
       </div>

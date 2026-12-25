@@ -16,6 +16,7 @@ import { COMPANY } from "@/lib/company";
 import { panelPage, panelStatePadding } from "@/lib/panel-page";
 import { RazorpayBookingPayButton } from "@/components/payments/RazorpayBookingPayButton";
 import { ResponsiveTable } from "@/components/ui/responsive-table";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/customer/bookings")({
   component: CustomerBookings,
@@ -31,6 +32,7 @@ type BookingRow = {
   date: string;
   bus: string;
   vendor: string;
+  driver?: { name: string; phone: string } | null;
   status: string;
   rawStatus: string;
   amount: string;
@@ -65,33 +67,6 @@ function CustomerBookings() {
     onError: (e: Error) => toast.error(e.message),
   });
 
-  const payAdvanceMut = useMutation({
-    mutationFn: (id: string) => api("/api/customer/bookings/" + id + "/pay-advance", { method: "POST" }),
-    onSuccess: () => {
-      toast.success("Advance payment recorded");
-      qc.invalidateQueries({ queryKey: ["customer-bookings"] });
-    },
-    onError: (e: Error) => toast.error(e.message),
-  });
-
-  const payBalanceMut = useMutation({
-    mutationFn: (id: string) => api("/api/customer/bookings/" + id + "/pay-balance", { method: "POST" }),
-    onSuccess: () => {
-      toast.success("Balance payment recorded");
-      qc.invalidateQueries({ queryKey: ["customer-bookings"] });
-    },
-    onError: (e: Error) => toast.error(e.message),
-  });
-
-  const payFullMut = useMutation({
-    mutationFn: (id: string) => api("/api/customer/bookings/" + id + "/pay-full", { method: "POST" }),
-    onSuccess: () => {
-      toast.success("Payment recorded — booking confirmed");
-      qc.invalidateQueries({ queryKey: ["customer-bookings"] });
-    },
-    onError: (e: Error) => toast.error(e.message),
-  });
-
   const statusColor: Record<string, string> = {
     Confirmed: "bg-chart-4/20 text-chart-4",
     "Pending payment": "bg-chart-5/20 text-chart-5",
@@ -99,6 +74,11 @@ function CustomerBookings() {
     Completed: "bg-chart-2/20 text-chart-2",
     Cancelled: "bg-destructive/20 text-destructive",
     "On Trip": "bg-primary/20 text-primary",
+  };
+
+  const confirmCancel = (b: BookingRow) => {
+    const paid = b.paymentStatus === "Unpaid" ? "" : " Our team will review your refund under the cancellation policy.";
+    if (window.confirm(`Cancel the trip ${b.from} → ${b.to}?${paid}`)) cancelMut.mutate(b.id);
   };
 
   async function downloadVoucher(b: BookingRow) {
@@ -138,7 +118,7 @@ function CustomerBookings() {
     }
   }
 
-  if (isLoading) return <div className={`${panelStatePadding} text-sm text-muted-foreground`}>Loading bookings…</div>;
+  if (isLoading) return <PageLoader label="Loading bookings…" />;
   if (error) {
     return <div className={`${panelStatePadding} text-sm text-destructive`}>{(error as Error).message}</div>;
   }
@@ -175,7 +155,7 @@ function CustomerBookings() {
                   <p className="font-mono text-xs text-muted-foreground">#{b.id.slice(-8)}</p>
                   <p className="font-semibold text-foreground mt-1">{b.from} → {b.to}</p>
                   <p className="text-sm text-muted-foreground mt-1">{b.date} · {b.bus}</p>
-                  <p className="text-sm text-foreground mt-1">{b.vendor}</p>
+                  <p className="text-sm text-foreground mt-1">{b.vendor}{b.driver ? <span className="block text-xs text-muted-foreground">Driver: {b.driver.name}, <a href={`tel:${b.driver.phone}`} className="text-primary hover:underline">{b.driver.phone}</a></span> : null}</p>
                 </div>
                 <span className={`shrink-0 px-2 py-0.5 rounded-full text-xs font-medium ${statusColor[b.status] ?? "bg-muted"}`}>
                   {b.status}
@@ -190,37 +170,19 @@ function CustomerBookings() {
                 <div className="flex flex-col items-end gap-2">
                   <div className="flex flex-wrap justify-end gap-1">
                     {b.rawStatus !== "cancelled" && b.paymentStatus === "Unpaid" && b.paymentType === "advance" && (
-                      useRazorpayRemote ? (
                         <RazorpayBookingPayButton bookingId={b.id} purpose="advance">
                           Pay advance
                         </RazorpayBookingPayButton>
-                      ) : (
-                        <Button variant="outline" size="sm" className="h-8 gap-1 text-xs" type="button" disabled={payAdvanceMut.isPending} onClick={() => payAdvanceMut.mutate(b.id)}>
-                          <CreditCard className="h-3 w-3" /> Advance
-                        </Button>
-                      )
                     )}
                     {b.rawStatus !== "cancelled" && b.paymentStatus === "Unpaid" && b.paymentType === "full" && (
-                      useRazorpayRemote ? (
                         <RazorpayBookingPayButton bookingId={b.id} purpose="full">
                           Pay full
                         </RazorpayBookingPayButton>
-                      ) : (
-                        <Button variant="default" size="sm" className="h-8 gap-1 text-xs" type="button" disabled={payFullMut.isPending} onClick={() => payFullMut.mutate(b.id)}>
-                          <CreditCard className="h-3 w-3" /> Pay full
-                        </Button>
-                      )
                     )}
                     {b.rawStatus !== "cancelled" && b.paymentStatus === "Partial" && (
-                      useRazorpayRemote ? (
                         <RazorpayBookingPayButton bookingId={b.id} purpose="balance">
                           Pay balance
                         </RazorpayBookingPayButton>
-                      ) : (
-                        <Button variant="secondary" size="sm" className="h-8 gap-1 text-xs" type="button" disabled={payBalanceMut.isPending} onClick={() => payBalanceMut.mutate(b.id)}>
-                          <CreditCard className="h-3 w-3" /> Balance
-                        </Button>
-                      )
                     )}
                   </div>
                   <div className="flex flex-wrap justify-end gap-1">
@@ -244,7 +206,7 @@ function CustomerBookings() {
                       </>
                     ) : null}
                     {(b.status === "Pending payment" || b.status === "Confirmed" || b.status === "Pending") && (
-                      <Button variant="outline" size="sm" className="h-8 gap-1 text-xs text-destructive border-destructive/30" type="button" disabled={cancelMut.isPending} onClick={() => cancelMut.mutate(b.id)}>
+                      <Button variant="outline" size="sm" className="h-8 gap-1 text-xs text-destructive border-destructive/30" type="button" disabled={cancelMut.isPending} loading={cancelMut.isPending} onClick={() => confirmCancel(b)}>
                         <X className="h-3.5 w-3.5" /> Cancel
                       </Button>
                     )}
@@ -278,7 +240,7 @@ function CustomerBookings() {
                   <td className="px-5 py-3 text-foreground">{b.from} → {b.to}</td>
                   <td className="px-5 py-3 text-muted-foreground">{b.date}</td>
                   <td className="px-5 py-3 text-muted-foreground">{b.bus}</td>
-                  <td className="px-5 py-3 text-foreground">{b.vendor}</td>
+                  <td className="px-5 py-3 text-foreground">{b.vendor}{b.driver ? <span className="block text-xs text-muted-foreground">Driver: {b.driver.name}, <a href={`tel:${b.driver.phone}`} className="text-primary hover:underline">{b.driver.phone}</a></span> : null}</td>
                   <td className="px-5 py-3">
                     <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${statusColor[b.status] ?? "bg-muted"}`}>{b.status}</span>
                     <div className="text-[10px] text-muted-foreground mt-1">{b.paymentStatus}</div>
@@ -287,58 +249,19 @@ function CustomerBookings() {
                   <td className="px-5 py-3">
                     <div className="flex flex-col gap-1">
                       {b.rawStatus !== "cancelled" && b.paymentStatus === "Unpaid" && b.paymentType === "advance" && (
-                        useRazorpayRemote ? (
                           <RazorpayBookingPayButton bookingId={b.id} purpose="advance">
                             Pay advance (Razorpay)
                           </RazorpayBookingPayButton>
-                        ) : (
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            className="h-7 gap-1 text-xs"
-                            type="button"
-                            disabled={payAdvanceMut.isPending}
-                            onClick={() => payAdvanceMut.mutate(b.id)}
-                          >
-                            <CreditCard className="h-3 w-3" /> Advance
-                          </Button>
-                        )
                       )}
                       {b.rawStatus !== "cancelled" && b.paymentStatus === "Unpaid" && b.paymentType === "full" && (
-                        useRazorpayRemote ? (
                           <RazorpayBookingPayButton bookingId={b.id} purpose="full">
                             Pay full (Razorpay)
                           </RazorpayBookingPayButton>
-                        ) : (
-                          <Button
-                            variant="default"
-                            size="sm"
-                            className="h-7 gap-1 text-xs"
-                            type="button"
-                            disabled={payFullMut.isPending}
-                            onClick={() => payFullMut.mutate(b.id)}
-                          >
-                            <CreditCard className="h-3 w-3" /> Pay full
-                          </Button>
-                        )
                       )}
                       {b.rawStatus !== "cancelled" && b.paymentStatus === "Partial" && (
-                        useRazorpayRemote ? (
                           <RazorpayBookingPayButton bookingId={b.id} purpose="balance">
                             Pay balance (Razorpay)
                           </RazorpayBookingPayButton>
-                        ) : (
-                          <Button
-                            variant="secondary"
-                            size="sm"
-                            className="h-7 gap-1 text-xs"
-                            type="button"
-                            disabled={payBalanceMut.isPending}
-                            onClick={() => payBalanceMut.mutate(b.id)}
-                          >
-                            <CreditCard className="h-3 w-3" /> Balance
-                          </Button>
-                        )
                       )}
                     </div>
                   </td>
@@ -387,8 +310,8 @@ function CustomerBookings() {
                           size="icon"
                           className="h-7 w-7 text-destructive"
                           type="button"
-                          disabled={cancelMut.isPending}
-                          onClick={() => cancelMut.mutate(b.id)}
+                          disabled={cancelMut.isPending} loading={cancelMut.isPending}
+                          onClick={() => confirmCancel(b)}
                         >
                           <X className="w-3.5 h-3.5" />
                         </Button>

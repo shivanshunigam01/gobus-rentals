@@ -6,6 +6,7 @@ import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { fetchServices } from "@/lib/api/content";
 import { buildPageMeta } from "@/lib/seo/buildMeta";
 import { COMPANY } from "@/lib/company";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/corporate/")({
   component: CorporateHub,
@@ -37,7 +38,7 @@ function CorporateHub() {
           <p className="text-muted-foreground mb-8 max-w-2xl">
             Employee commute, executive travel, shuttles, and long-term fleet contracts for companies across India.
           </p>
-          {isLoading && <p>Loading…</p>}
+          {isLoading && <PageLoader compact />}
           <div className="grid sm:grid-cols-2 gap-4">
             {data.map((p) => (
               <Link

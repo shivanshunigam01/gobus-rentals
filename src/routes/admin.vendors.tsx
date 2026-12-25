@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/dialog";
 import { api } from "@/lib/api";
 import { panelPage, panelStatePadding } from "@/lib/panel-page";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/admin/vendors")({
   component: AdminVendors,
@@ -126,7 +127,7 @@ function AdminVendors() {
     onError: (e: Error) => toast.error(e.message),
   });
 
-  if (isLoading) return <div className={panelStatePadding}>Loading vendors…</div>;
+  if (isLoading) return <PageLoader label="Loading vendors…" />;
   if (error) return <div className={`${panelStatePadding} text-destructive`}>{(error as Error).message}</div>;
 
   const vendors = data?.vendors || [];
@@ -134,7 +135,7 @@ function AdminVendors() {
   const docs = detail?.vendor?.documents || {};
 
   return (
-    <div className={panelPage}>
+    <div className={panelPage.standard}>
       <h1 className="text-2xl font-bold mb-1">Vendors</h1>
       <p className="text-sm text-muted-foreground mb-6">Approve, verify documents, fleet, and manage wallets</p>
 
@@ -175,7 +176,7 @@ function AdminVendors() {
           <DialogHeader>
             <DialogTitle>Vendor verification — {detail?.vendor?.companyName || "…"}</DialogTitle>
           </DialogHeader>
-          {detailQ.isLoading && <p>Loading…</p>}
+          {detailQ.isLoading && <PageLoader compact />}
           {detail && (
             <div className="space-y-6 text-sm">
               <div className="grid sm:grid-cols-2 gap-2">

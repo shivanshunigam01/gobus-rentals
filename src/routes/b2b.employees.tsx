@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { api } from "@/lib/api";
 import { panelPage, panelStatePadding } from "@/lib/panel-page";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/b2b/employees")({
   component: B2BEmployees,
@@ -31,7 +32,7 @@ function B2BEmployees() {
     onError: (e: Error) => toast.error(e.message),
   });
 
-  if (isLoading) return <div className={`${panelStatePadding} text-sm text-muted-foreground`}>Loading…</div>;
+  if (isLoading) return <PageLoader />;
   if (error) return <div className={`${panelStatePadding} text-sm text-destructive`}>{(error as Error).message}</div>;
   const rows = data?.employees ?? [];
 
@@ -87,7 +88,7 @@ function B2BEmployees() {
             ))}
           </div>
           <DialogFooter>
-            <Button type="button" disabled={invite.isPending} onClick={() => invite.mutate()}>
+            <Button type="button" disabled={invite.isPending} loading={invite.isPending} onClick={() => invite.mutate()}>
               Send invite
             </Button>
           </DialogFooter>

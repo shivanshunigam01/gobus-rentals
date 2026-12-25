@@ -1,4 +1,5 @@
 import { createRouter, useRouter } from "@tanstack/react-router";
+import { PageLoader } from "@/components/ui/page-loader";
 import { routeTree } from "./routeTree.gen";
 
 function DefaultErrorComponent({
@@ -68,6 +69,7 @@ export const getRouter = () => {
     context: {},
     scrollRestoration: true,
     defaultPreloadStaleTime: 0,
+    defaultPendingComponent: () => <PageLoader />,
     defaultErrorComponent: DefaultErrorComponent,
   });
 

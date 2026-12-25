@@ -8,6 +8,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { api } from "@/lib/api";
 import { panelPage, panelStatePadding } from "@/lib/panel-page";
 import { ResponsiveTable } from "@/components/ui/responsive-table";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/admin/customers")({
   component: AdminCustomers,
@@ -45,7 +46,7 @@ function AdminCustomers() {
     onError: (e: Error) => toast.error(e.message),
   });
 
-  if (isLoading) return <div className={`${panelStatePadding} text-sm text-muted-foreground`}>Loading…</div>;
+  if (isLoading) return <PageLoader />;
   if (error) return <div className={`${panelStatePadding} text-sm text-destructive`}>{(error as Error).message}</div>;
 
   const customers = data?.users ?? [];
@@ -104,7 +105,7 @@ function AdminCustomers() {
                       size="icon"
                       className="h-7 w-7 text-destructive"
                       type="button"
-                      disabled={blockMut.isPending}
+                      disabled={blockMut.isPending} loading={blockMut.isPending}
                       onClick={() => blockMut.mutate({ id: c.id, blocked: !c.blocked })}
                       title={c.blocked ? "Unblock" : "Block"}
                     >

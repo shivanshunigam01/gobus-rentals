@@ -9,17 +9,19 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { api } from "@/lib/api";
 import { panelPage } from "@/lib/panel-page";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/customer/reviews")({
   component: CustomerReviews,
 });
 
 type Rev = { id: string; rating: number; comment?: string; createdAt?: string };
+type Trip = { id: string; from: string; to: string; date: string; vendor: string; rawStatus: string; reviewed?: boolean };
 type ListRes = { reviews: Rev[] };
 
 function CustomerReviews() {
   const qc = useQueryClient();
-  const [vendorId, setVendorId] = useState("");
+  const [bookingId, setBookingId] = useState("");
   const [rating, setRating] = useState("5");
   const [comment, setComment] = useState("");
 
@@ -28,12 +30,18 @@ function CustomerReviews() {
     queryFn: () => api<ListRes>("/api/customer/reviews"),
   });
 
+  const tripsQ = useQuery({
+    queryKey: ["customer-bookings"],
+    queryFn: () => api<{ bookings: Trip[] }>("/api/customer/bookings"),
+  });
+  const trips = (tripsQ.data?.bookings ?? []).filter((b) => b.rawStatus === "completed" && !b.reviewed);
+
   const addMut = useMutation({
     mutationFn: () =>
       api("/api/customer/reviews", {
         method: "POST",
         body: JSON.stringify({
-          vendorId,
+          bookingId,
           rating: Number(rating),
           comment,
         }),
@@ -41,6 +49,8 @@ function CustomerReviews() {
     onSuccess: () => {
       toast.success("Review saved");
       setComment("");
+      setBookingId("");
+      qc.invalidateQueries({ queryKey: ["customer-bookings"] });
       qc.invalidateQueries({ queryKey: ["customer-reviews"] });
     },
     onError: (e: Error) => toast.error(e.message),
@@ -54,11 +64,23 @@ function CustomerReviews() {
       <p className="text-muted-foreground text-sm mb-6">Your feedback helps other travelers</p>
 
       <div className="bg-card border border-border rounded-xl p-4 sm:p-5 mb-8 space-y-3">
-        <h2 className="font-semibold text-foreground text-sm">Add review (vendor ID from your API)</h2>
+        <h2 className="font-semibold text-foreground text-sm">Review a completed trip</h2>
         <div className="grid sm:grid-cols-2 gap-3">
           <div className="space-y-1">
-            <Label className="text-xs">Vendor ID</Label>
-            <Input placeholder="Vendor ID from your API" value={vendorId} onChange={(e) => setVendorId(e.target.value)} />
+            <Label htmlFor="review-trip" className="text-xs">Trip</Label>
+            <select
+              id="review-trip"
+              className="h-10 w-full rounded-md border border-border bg-background px-3 text-sm"
+              value={bookingId}
+              onChange={(e) => setBookingId(e.target.value)}
+            >
+              <option value="">{trips.length ? "Choose a trip" : "No completed trips to review"}</option>
+              {trips.map((t) => (
+                <option key={t.id} value={t.id}>
+                  {t.from} → {t.to} · {t.date} · {t.vendor}
+                </option>
+              ))}
+            </select>
           </div>
           <div className="space-y-1">
             <Label className="text-xs">Rating (1–5)</Label>
@@ -69,13 +91,13 @@ function CustomerReviews() {
           <Label className="text-xs">Comment</Label>
           <Textarea rows={2} value={comment} onChange={(e) => setComment(e.target.value)} />
         </div>
-        <Button type="button" size="sm" disabled={addMut.isPending || !vendorId} onClick={() => addMut.mutate()}>
+        <Button type="button" size="sm" disabled={addMut.isPending || !bookingId} loading={addMut.isPending} onClick={() => addMut.mutate()}>
           Submit review
         </Button>
       </div>
 
       {listQ.isLoading ? (
-        <p className="text-sm text-muted-foreground">Loading…</p>
+        <PageLoader compact />
       ) : reviews.length === 0 ? (
         <p className="text-sm text-muted-foreground border border-border rounded-xl p-8 text-center bg-card">No reviews yet.</p>
       ) : (

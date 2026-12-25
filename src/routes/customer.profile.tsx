@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { User, Mail, Phone } from "lucide-react";
 import { api } from "@/lib/api";
 import { panelPage } from "@/lib/panel-page";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/customer/profile")({
   component: CustomerProfile,
@@ -54,7 +55,7 @@ function CustomerProfile() {
 
       <div className="bg-card rounded-xl border border-border p-4 sm:p-6">
         {meQ.isLoading ? (
-          <p className="text-sm text-muted-foreground">Loading…</p>
+          <PageLoader compact />
         ) : meQ.error ? (
           <p className="text-sm text-destructive">{(meQ.error as Error).message}</p>
         ) : (
@@ -90,7 +91,7 @@ function CustomerProfile() {
               </div>
             </div>
 
-            <Button size="lg" type="submit" disabled={mut.isPending}>
+            <Button size="lg" type="submit" disabled={mut.isPending} loading={mut.isPending}>
               {mut.isPending ? "Saving…" : "Save Changes"}
             </Button>
           </form>

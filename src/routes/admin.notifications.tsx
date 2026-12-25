@@ -11,6 +11,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { api } from "@/lib/api";
 import { panelPage } from "@/lib/panel-page";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/admin/notifications")({
   component: AdminNotifications,
@@ -89,7 +90,7 @@ function AdminNotifications() {
                 <Label>Message</Label>
                 <Textarea placeholder="Type your notification message..." rows={4} value={body} onChange={(e) => setBody(e.target.value)} />
               </div>
-              <Button className="gap-2" type="submit" disabled={sendMut.isPending}><Send className="w-4 h-4" /> Send Notification</Button>
+              <Button className="gap-2" type="submit" disabled={sendMut.isPending} loading={sendMut.isPending}><Send className="w-4 h-4" /> Send Notification</Button>
             </form>
           </div>
         </TabsContent>
@@ -97,7 +98,7 @@ function AdminNotifications() {
         <TabsContent value="history">
           <div className="bg-card rounded-xl border border-border">
             {logsQ.isLoading ? (
-              <p className="p-5 text-sm text-muted-foreground">Loading…</p>
+              <PageLoader compact />
             ) : (logsQ.data?.logs ?? []).length === 0 ? (
               <p className="p-5 text-sm text-muted-foreground">No logs yet.</p>
             ) : (

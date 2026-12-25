@@ -17,7 +17,7 @@ const links = [
 
 function AdminCMSHub() {
   return (
-    <div className={panelPage}>
+    <div className={panelPage.standard}>
       <h1 className="text-2xl font-bold mb-2">Content Hub</h1>
       <p className="text-muted-foreground text-sm mb-6">
         Manage all marketing content. Changes publish to the live site via the public API.

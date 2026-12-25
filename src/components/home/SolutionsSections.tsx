@@ -133,29 +133,22 @@ export function CustomerReviewsSection() {
   });
   if (!data.length) return null;
   return (
-    <section className="py-14 bg-muted/30">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Reveal>
-          <h2 className="font-display text-2xl sm:text-3xl font-bold mb-6">Customer reviews</h2>
-        </Reveal>
-        <Stagger className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    <section className="py-14 sm:py-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h2 className="mb-6 font-display text-2xl font-bold tracking-tight sm:text-3xl">Customer reviews</h2>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {data.map((r) => (
-            <StaggerItem key={r.id}>
-              <blockquote className="rounded-xl border p-4 bg-card card-lift">
-                <div className="flex gap-0.5 mb-2">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star
-                      key={i}
-                      className={`w-4 h-4 ${i < r.rating ? "fill-primary text-primary" : "text-muted"}`}
-                    />
-                  ))}
-                </div>
-                <p className="text-sm mb-3">{r.comment || "Great service"}</p>
-                <footer className="text-xs text-muted-foreground">{r.customerName}</footer>
-              </blockquote>
-            </StaggerItem>
+            <blockquote key={r.id} className="flex flex-col rounded-2xl border border-border bg-card p-5 shadow-sm">
+              <div className="mb-3 flex gap-0.5" role="img" aria-label={`${r.rating} out of 5 stars`}>
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className={`h-4 w-4 ${i < r.rating ? "fill-primary text-primary" : "text-muted"}`} aria-hidden />
+                ))}
+              </div>
+              {r.comment ? <p className="mb-4 leading-relaxed">{r.comment}</p> : null}
+              <footer className="mt-auto text-sm font-medium text-muted-foreground">{r.customerName}</footer>
+            </blockquote>
           ))}
-        </Stagger>
+        </div>
       </div>
     </section>
   );
@@ -190,28 +183,28 @@ export function LatestBlogsSection() {
   const items = data?.items?.slice(0, 3) || [];
   if (!items.length) return null;
   return (
-    <section className="py-14 bg-muted/30">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Reveal className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <h2 className="font-display text-2xl sm:text-3xl font-bold">Latest blogs</h2>
-          <Link to="/blog" className="text-sm text-primary hover:underline">
-            View blog
+    <section className="border-t border-border bg-secondary/60 py-14 sm:py-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-6 flex items-end justify-between gap-4">
+          <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">Travel tips</h2>
+          <Link to="/blog" className="inline-flex min-h-11 items-center font-semibold text-primary hover:underline">
+            All articles
           </Link>
-        </Reveal>
-        <Stagger className="grid sm:grid-cols-3 gap-4">
+        </div>
+        <div className="grid gap-4 md:grid-cols-3">
           {items.map((p) => (
-            <StaggerItem key={p.slug}>
-              <Link
-                to="/blog/$slug"
-                params={{ slug: p.slug }}
-                className="block rounded-xl border p-4 bg-card card-lift hover:border-primary"
-              >
-                <h3 className="font-semibold mb-1">{p.title}</h3>
-                <p className="text-sm text-muted-foreground line-clamp-2">{p.excerpt}</p>
-              </Link>
-            </StaggerItem>
+            <Link
+              key={p.slug}
+              to="/blog/$slug"
+              params={{ slug: p.slug }}
+              className="group flex flex-col rounded-2xl border border-border bg-card p-5 shadow-sm transition-[border-color,box-shadow] hover:border-primary/50 hover:shadow-lg"
+            >
+              <h3 className="font-display text-lg font-semibold leading-snug group-hover:text-primary">{p.title}</h3>
+              <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{p.excerpt}</p>
+              <span className="mt-auto pt-4 text-sm font-semibold text-primary">Read article</span>
+            </Link>
           ))}
-        </Stagger>
+        </div>
       </div>
     </section>
   );

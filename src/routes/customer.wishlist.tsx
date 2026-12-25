@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { api } from "@/lib/api";
 import { panelPage, panelStatePadding } from "@/lib/panel-page";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/customer/wishlist")({
   component: CustomerWishlist,
@@ -36,7 +37,7 @@ function CustomerWishlist() {
     onError: (e: Error) => toast.error(e.message),
   });
 
-  if (isLoading) return <div className={`${panelStatePadding} text-sm text-muted-foreground`}>Loading…</div>;
+  if (isLoading) return <PageLoader />;
   if (error) return <div className={`${panelStatePadding} text-sm text-destructive`}>{(error as Error).message}</div>;
 
   return (
@@ -45,7 +46,7 @@ function CustomerWishlist() {
       <p className="text-sm text-muted-foreground mb-6">Save vehicle types you prefer</p>
       <div className="mb-4 flex gap-2">
         <Input placeholder="e.g. urbania" value={slug} onChange={(e) => setSlug(e.target.value)} />
-        <Button type="button" disabled={!slug || add.isPending} onClick={() => add.mutate()}>
+        <Button type="button" disabled={!slug || add.isPending} loading={add.isPending} onClick={() => add.mutate()}>
           Add
         </Button>
       </div>

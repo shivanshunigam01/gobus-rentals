@@ -16,6 +16,8 @@ export function organizationSchema() {
     description: COMPANY.about,
     email: COMPANY.contactEmail,
     telephone: `+91-${COMPANY.contactPhone}`,
+    sameAs: ["https://www.instagram.com/luxurybusrental"],
+    contactPoint: { "@type": "ContactPoint", telephone: `+91-${COMPANY.contactPhone}`, contactType: "customer service", areaServed: "IN", availableLanguage: ["en", "hi"] },
     areaServed: {
       "@type": "Country",
       name: "India",
@@ -49,21 +51,6 @@ export function localBusinessSchemaForCity(city: CityRecord) {
       containedInPlace: { "@type": "State", name: city.state },
     },
     priceRange: "$$",
-  };
-}
-
-export function productBusMarketplaceSchema() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: "Luxury bus rental marketplace (India)",
-    description: "Compare quotes for Volvo, Mercedes-Benz, AC seater and sleeper buses for weddings, corporate travel, and tours.",
-    brand: { "@type": "Brand", name: COMPANY.legalName },
-    offers: {
-      "@type": "AggregateOffer",
-      priceCurrency: "INR",
-      availability: "https://schema.org/InStock",
-    },
   };
 }
 
@@ -119,60 +106,6 @@ export function articleSchema(input: {
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": absoluteUrl(input.path),
-    },
-  };
-}
-
-export function reviewAggregateSchema(input: {
-  name: string;
-  ratingValue: number;
-  reviewCount: number;
-  reviews?: { author: string; reviewBody: string; ratingValue?: number }[];
-}) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: input.name,
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: input.ratingValue,
-      reviewCount: input.reviewCount,
-      bestRating: 5,
-    },
-    ...(input.reviews?.length
-      ? {
-          review: input.reviews.map((r) => ({
-            "@type": "Review",
-            author: { "@type": "Person", name: r.author },
-            reviewBody: r.reviewBody,
-            reviewRating: {
-              "@type": "Rating",
-              ratingValue: r.ratingValue ?? 5,
-              bestRating: 5,
-            },
-          })),
-        }
-      : {}),
-  };
-}
-
-export function vehicleRentalSchema(input: {
-  name: string;
-  description: string;
-  path: string;
-}) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: input.name,
-    description: input.description,
-    brand: { "@type": "Brand", name: COMPANY.legalName },
-    category: "VehicleRental",
-    url: absoluteUrl(input.path),
-    offers: {
-      "@type": "AggregateOffer",
-      priceCurrency: "INR",
-      availability: "https://schema.org/InStock",
     },
   };
 }

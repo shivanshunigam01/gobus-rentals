@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { panelPage, panelStatePadding } from "@/lib/panel-page";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/admin/calendar")({
   component: AdminCalendar,
@@ -16,7 +17,7 @@ function AdminCalendar() {
         buses: Array<{ id: string; name: string; type?: string }>;
       }>("/api/admin/calendar"),
   });
-  if (isLoading) return <div className={`${panelStatePadding} text-sm text-muted-foreground`}>Loading…</div>;
+  if (isLoading) return <PageLoader />;
   if (error) return <div className={`${panelStatePadding} text-sm text-destructive`}>{(error as Error).message}</div>;
 
   type Ev = { id: string; title: string; date: string; status: string; driver?: string };

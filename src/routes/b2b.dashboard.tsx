@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Briefcase, BookOpen, Bus, Receipt, Users, Wallet } from "lucide-react";
 import { api } from "@/lib/api";
 import { panelPage, panelStatePadding } from "@/lib/panel-page";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/b2b/dashboard")({
   component: B2BDashboard,
@@ -32,7 +33,7 @@ function B2BDashboard() {
     queryFn: () => api<Dash>("/api/b2b/dashboard"),
   });
 
-  if (isLoading) return <div className={`${panelStatePadding} text-sm text-muted-foreground`}>Loading…</div>;
+  if (isLoading) return <PageLoader />;
   if (error) return <div className={`${panelStatePadding} text-sm text-destructive`}>{(error as Error).message}</div>;
 
   const c = data?.company;

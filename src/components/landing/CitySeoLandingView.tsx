@@ -17,7 +17,7 @@ export function CitySeoLandingView({ data }: Props) {
       <Navbar />
       <main className="pt-20 pb-16">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Breadcrumbs items={[{ label: "Bus rental", to: "/bus-rental" }, { label: city.name }]} />
+          <Breadcrumbs items={[{ label: "Bus rental", to: "/locations" }, { label: city.name }]} />
 
           <section className="mb-12">
             <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4">Bus Rental in {city.name}</h1>
@@ -209,7 +209,7 @@ export function CitySeoLandingView({ data }: Props) {
               <h2 className="font-display text-2xl font-semibold mb-3">Related Cities</h2>
               <div className="flex flex-wrap gap-2">
                 {relatedCities.map((c) => (
-                  <a key={c.slug} href={`/${c.slug}-bus-rental`} className="inline-flex items-center gap-1 rounded-full bg-muted px-3 py-1.5 text-sm">
+                  <a key={c.slug} href={`/${c.slug}`} className="inline-flex items-center gap-1 rounded-full bg-muted px-3 py-1.5 text-sm">
                     <MapPin className="w-3.5 h-3.5" />
                     {c.name}
                   </a>

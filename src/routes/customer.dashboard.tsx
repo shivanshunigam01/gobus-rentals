@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
 import { panelPage } from "@/lib/panel-page";
 import { getStoredUser } from "@/lib/auth-storage";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/customer/dashboard")({
   component: CustomerDashboard,
@@ -83,7 +84,7 @@ function CustomerDashboard() {
         </div>
         <div className="overflow-x-auto">
           {bookingsQ.isLoading ? (
-            <p className="p-5 text-sm text-muted-foreground">Loading…</p>
+            <PageLoader compact />
           ) : recentBookings.length === 0 ? (
             <p className="p-5 text-sm text-muted-foreground">No bookings yet.</p>
           ) : (

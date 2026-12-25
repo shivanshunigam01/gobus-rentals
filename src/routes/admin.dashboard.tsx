@@ -4,6 +4,7 @@ import { Users, Building2, BookOpen, IndianRupee, TrendingUp, Bus, ArrowRight, E
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
 import { panelPage, panelStatePadding } from "@/lib/panel-page";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/admin/dashboard")({
   component: AdminDashboard,
@@ -107,7 +108,7 @@ function AdminDashboard() {
         </div>
         <div className="overflow-x-auto">
           {bookQ.isLoading ? (
-            <p className="p-5 text-sm text-muted-foreground">Loading…</p>
+            <PageLoader compact />
           ) : recent.length === 0 ? (
             <p className="p-5 text-sm text-muted-foreground">No bookings yet.</p>
           ) : (

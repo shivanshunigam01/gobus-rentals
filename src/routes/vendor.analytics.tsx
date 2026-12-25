@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { api } from "@/lib/api";
 import { panelPage, panelStatePadding } from "@/lib/panel-page";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/vendor/analytics")({
   component: VendorAnalytics,
@@ -23,7 +24,7 @@ function VendorAnalytics() {
       }>("/api/vendor/analytics/deep?days=30"),
   });
 
-  if (baseQ.isLoading) return <div className={`${panelStatePadding} text-sm text-muted-foreground`}>Loading analytics…</div>;
+  if (baseQ.isLoading) return <PageLoader label="Loading analytics…" />;
   const s = baseQ.data?.stats || {};
   const deep = deepQ.data;
 

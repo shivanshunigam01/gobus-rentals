@@ -18,6 +18,7 @@ import { api } from "@/lib/api";
 import { panelPage, panelStatePadding } from "@/lib/panel-page";
 import { fetchVehicleTypes } from "@/lib/api/content";
 import { VEHICLE_TYPE_FALLBACK } from "@/data/vehicle-types";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/vendor/fleet")({
   component: VendorFleet,
@@ -194,7 +195,7 @@ function VendorFleet() {
 
   const buses = data?.buses ?? [];
 
-  if (isLoading) return <div className={`${panelStatePadding} text-sm text-muted-foreground`}>Loading fleet…</div>;
+  if (isLoading) return <PageLoader label="Loading fleet…" />;
   if (error) return <div className={`${panelStatePadding} text-sm text-destructive`}>{(error as Error).message}</div>;
 
   return (
@@ -291,7 +292,7 @@ function VendorFleet() {
               />
             </div>
             <div className="sm:col-span-3 flex gap-2">
-              <Button type="submit" disabled={createMut.isPending}>{createMut.isPending ? "Saving…" : "Save Bus"}</Button>
+              <Button type="submit" disabled={createMut.isPending} loading={createMut.isPending}>{createMut.isPending ? "Saving…" : "Save Bus"}</Button>
               <Button type="button" variant="outline" onClick={() => setShowAdd(false)}>Cancel</Button>
             </div>
           </form>
@@ -376,7 +377,7 @@ function VendorFleet() {
           </div>
           <DialogFooter>
             <Button variant="outline" type="button" onClick={() => setEditBus(null)}>Cancel</Button>
-            <Button type="button" disabled={updateMut.isPending} onClick={() => updateMut.mutate()}>Save</Button>
+            <Button type="button" disabled={updateMut.isPending} loading={updateMut.isPending} onClick={() => updateMut.mutate()}>Save</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

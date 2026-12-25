@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -17,6 +17,7 @@ import { Check, X, Clock, ArrowDownAZ, IndianRupee, Star, Timer } from "lucide-r
 import { api } from "@/lib/api";
 import { COMPANY, formatInr } from "@/lib/company";
 import { panelPage, panelStatePadding } from "@/lib/panel-page";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/customer/quotes")({
   component: CustomerQuotes,
@@ -36,12 +37,15 @@ type QuoteRow = {
   responseTime: string;
   responseMinutes: number;
   inclusions: string;
+  terms?: string;
+  date?: string;
 };
 
 type QuotesRes = { quotes: QuoteRow[] };
 
 function CustomerQuotes() {
   const qc = useQueryClient();
+  const navigate = useNavigate();
   const [sort, setSort] = useState<"price" | "rating" | "response">("price");
   const [acceptId, setAcceptId] = useState<string | null>(null);
   const [paymentType, setPaymentType] = useState<"advance" | "full">("advance");
@@ -74,17 +78,13 @@ function CustomerQuotes() {
           }),
         },
       ),
-    onSuccess: (data) => {
-      const ref = data?.bookingRef;
-      toast.success(
-        ref
-          ? `Booking ${ref} confirmed. Check your email for the summary (and PDF when your backend is live). Complete payment in My Bookings.`
-          : "Booking created — complete payment from My Bookings.",
-      );
+    onSuccess: () => {
+      toast.success("Booking created. Pay now to confirm it.");
       setAcceptId(null);
       setPolicyOk(false);
       qc.invalidateQueries({ queryKey: ["customer-quotes"] });
       qc.invalidateQueries({ queryKey: ["customer-bookings"] });
+      navigate({ to: "/customer/bookings" });
     },
     onError: (e: Error) => toast.error(e.message),
   });
@@ -114,7 +114,7 @@ function CustomerQuotes() {
   };
 
   if (isLoading) {
-    return <div className={`${panelStatePadding} text-muted-foreground text-sm`}>Loading quotes…</div>;
+    return <PageLoader label="Loading quotes…" />;
   }
   if (error) {
     return (
@@ -220,7 +220,7 @@ function CustomerQuotes() {
             <Button variant="outline" type="button" onClick={() => setAcceptId(null)}>
               Cancel
             </Button>
-            <Button type="button" disabled={acceptMut.isPending} onClick={confirmAccept}>
+            <Button type="button" disabled={acceptMut.isPending} loading={acceptMut.isPending} onClick={confirmAccept}>
               Accept &amp; create booking
             </Button>
           </DialogFooter>
@@ -239,11 +239,12 @@ function CustomerQuotes() {
                 <div className="flex-1">
                   <div className="flex items-center gap-3 mb-2 flex-wrap">
                     <h3 className="font-semibold text-foreground">{q.vendor}</h3>
-                    <span className="px-2 py-0.5 bg-chart-4/20 text-chart-4 rounded-full text-xs font-medium">⭐ {q.rating}</span>
+                    <span className="px-2 py-0.5 bg-chart-4/20 text-chart-4 rounded-full text-xs font-medium">{q.rating > 0 ? `⭐ ${q.rating}` : "New operator"}</span>
                     <span className="flex items-center gap-1 text-xs text-muted-foreground"><Clock className="w-3 h-3" /> {q.responseTime}</span>
                   </div>
-                  <p className="text-sm text-muted-foreground">{q.route} • {q.bus}</p>
+                  <p className="text-sm text-muted-foreground">{q.route} • {q.bus}{q.date ? ` • ${q.date}` : ""}</p>
                   {q.inclusions ? <p className="text-xs text-muted-foreground mt-1">Includes: {q.inclusions}</p> : null}
+                  {q.terms ? <p className="text-xs text-muted-foreground mt-1">Terms: {q.terms}</p> : null}
                   <p className="text-xs text-muted-foreground mt-2">
                     Subtotal {formatInr(q.quoteSubtotal)} + GST ({COMPANY.gstPercentage}%) {formatInr(q.gstAmount)}
                   </p>
@@ -254,14 +255,14 @@ function CustomerQuotes() {
                     <span className="text-[10px] text-muted-foreground">incl. GST</span>
                   </div>
                   <div className="flex gap-2">
-                    <Button size="sm" className="gap-1" disabled={acceptMut.isPending} onClick={() => openAccept(q.id)}>
+                    <Button size="sm" className="gap-1" disabled={acceptMut.isPending} loading={acceptMut.isPending} onClick={() => openAccept(q.id)}>
                       <Check className="w-3.5 h-3.5" /> Accept
                     </Button>
                     <Button
                       variant="outline"
                       size="sm"
                       className="gap-1"
-                      disabled={declineMut.isPending}
+                      disabled={declineMut.isPending} loading={declineMut.isPending}
                       onClick={() => declineMut.mutate(q.id)}
                     >
                       <X className="w-3.5 h-3.5" /> Decline

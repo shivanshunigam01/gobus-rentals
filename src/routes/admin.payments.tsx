@@ -6,6 +6,7 @@ import { IndianRupee, TrendingUp, ArrowDownRight, RefreshCw } from "lucide-react
 import { api } from "@/lib/api";
 import { panelPage, panelStatePadding } from "@/lib/panel-page";
 import { ResponsiveTable } from "@/components/ui/responsive-table";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/admin/payments")({
   component: AdminPayments,
@@ -20,6 +21,10 @@ type P = {
   payout: string;
   status: string;
   date: string;
+  bookingId: string;
+  paid: string;
+  refunded: string;
+  refundableAmount: number;
 };
 
 type Res = { payments: P[] };
@@ -32,15 +37,30 @@ function AdminPayments() {
   });
 
   const refundMut = useMutation({
-    mutationFn: (id: string) => api("/api/admin/payments/" + id + "/refund", { method: "POST" }),
+    mutationFn: ({ id, amount }: { id: string; amount: number }) =>
+      api("/api/admin/payments/" + id + "/refund", { method: "POST", body: JSON.stringify({ amount }) }),
     onSuccess: () => {
-      toast.success("Refund recorded");
+      toast.success("Refund sent to the customer through Razorpay");
       qc.invalidateQueries({ queryKey: ["admin-payments"] });
     },
     onError: (e: Error) => toast.error(e.message),
   });
 
-  if (isLoading) return <div className={`${panelStatePadding} text-sm text-muted-foreground`}>Loading…</div>;
+  const askRefund = (p: P) => {
+    const answer = window.prompt(
+      `Refund how much for booking ${p.booking}? This sends real money back through Razorpay and cannot be undone. If the trip is not completed, the booking is also cancelled. Maximum ₹${p.refundableAmount}.`,
+      String(p.refundableAmount),
+    );
+    if (answer === null) return;
+    const amount = Number(answer.replace(/[₹,\s]/g, ""));
+    if (!(amount > 0) || amount > p.refundableAmount) {
+      toast.error(`Enter an amount between ₹1 and ₹${p.refundableAmount}`);
+      return;
+    }
+    refundMut.mutate({ id: p.bookingId, amount });
+  };
+
+  if (isLoading) return <PageLoader />;
   if (error) return <div className={`${panelStatePadding} text-sm text-destructive`}>{(error as Error).message}</div>;
 
   const payments = data?.payments ?? [];
@@ -87,14 +107,18 @@ function AdminPayments() {
                 <td className="px-5 py-3 font-medium text-foreground font-mono text-xs">{p.id.slice(-8)}</td>
                 <td className="px-5 py-3 text-foreground">{p.booking}</td>
                 <td className="px-5 py-3 text-foreground">{p.vendor}</td>
-                <td className="px-5 py-3 font-medium text-foreground">{p.amount}</td>
+                <td className="px-5 py-3 font-medium text-foreground">
+                  {p.amount}
+                  <div className="text-xs font-normal text-muted-foreground">Paid {p.paid}</div>
+                </td>
                 <td className="px-5 py-3 text-primary">{p.commission}</td>
                 <td className="px-5 py-3 font-medium text-chart-2">{p.payout}</td>
                 <td className="px-5 py-3"><span className={`px-2 py-0.5 rounded-full text-xs font-medium ${p.status === "Paid" ? "bg-chart-2/20 text-chart-2" : p.status === "Pending" ? "bg-chart-5/20 text-chart-5" : p.status === "On hold" ? "bg-destructive/20 text-destructive" : p.status === "Collected" ? "bg-primary/20 text-primary" : "bg-muted text-muted-foreground"}`}>{p.status}</span></td>
                 <td className="px-5 py-3 text-muted-foreground">{p.date}</td>
                 <td className="px-5 py-3">
-                  {(p.status === "Paid" || p.status === "Collected") && (
-                    <Button variant="outline" size="sm" className="text-xs h-7" type="button" disabled={refundMut.isPending} onClick={() => refundMut.mutate(p.id)}>Refund</Button>
+                  {p.refunded !== "₹0" ? <div className="text-xs text-muted-foreground">Refunded {p.refunded}</div> : null}
+                  {p.refundableAmount > 0 && (
+                    <Button variant="outline" size="sm" className="text-xs h-7" type="button" disabled={refundMut.isPending} loading={refundMut.isPending} onClick={() => askRefund(p)}>Refund</Button>
                   )}
                 </td>
               </tr>

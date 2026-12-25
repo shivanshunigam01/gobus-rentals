@@ -85,7 +85,11 @@ export function RazorpayBookingPayButton({ bookingId, purpose, children, disable
                   }),
                 });
                 toast.success("Payment successful");
-                await qc.invalidateQueries({ queryKey: ["customer-bookings"] });
+                await Promise.all(
+                  ["customer-bookings", "b2b-bookings", "b2b-invoices"].map((key) =>
+                    qc.invalidateQueries({ queryKey: [key] }),
+                  ),
+                );
                 done();
               } catch (e) {
                 fail(e instanceof Error ? e : new Error("Verification failed"));

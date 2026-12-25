@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { api } from "@/lib/api";
 import { panelPage, panelStatePadding } from "@/lib/panel-page";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/b2b/favourites")({
   component: B2BFavourites,
@@ -40,7 +41,7 @@ function B2BFavourites() {
     onError: (e: Error) => toast.error(e.message),
   });
 
-  if (isLoading) return <div className={`${panelStatePadding} text-sm text-muted-foreground`}>Loading…</div>;
+  if (isLoading) return <PageLoader />;
   if (error) return <div className={`${panelStatePadding} text-sm text-destructive`}>{(error as Error).message}</div>;
 
   return (
@@ -49,7 +50,7 @@ function B2BFavourites() {
       <p className="text-muted-foreground text-sm mb-6">Save preferred vehicle types for quick booking</p>
       <div className="mb-6 flex gap-2">
         <Input placeholder="vehicle-type-slug" value={slug} onChange={(e) => setSlug(e.target.value)} />
-        <Button type="button" disabled={!slug || add.isPending} onClick={() => add.mutate()}>
+        <Button type="button" disabled={!slug || add.isPending} loading={add.isPending} onClick={() => add.mutate()}>
           Add
         </Button>
       </div>

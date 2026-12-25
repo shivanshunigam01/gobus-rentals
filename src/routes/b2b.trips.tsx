@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { panelPage, panelStatePadding } from "@/lib/panel-page";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/b2b/trips")({
   component: B2BTrips,
@@ -12,7 +13,7 @@ function B2BTrips() {
     queryKey: ["b2b-trips"],
     queryFn: () => api<{ bookings: Array<Record<string, string>> }>("/api/b2b/trips"),
   });
-  if (isLoading) return <div className={`${panelStatePadding} text-sm text-muted-foreground`}>Loading…</div>;
+  if (isLoading) return <PageLoader />;
   if (error) return <div className={`${panelStatePadding} text-sm text-destructive`}>{(error as Error).message}</div>;
   const rows = data?.bookings ?? [];
   return (

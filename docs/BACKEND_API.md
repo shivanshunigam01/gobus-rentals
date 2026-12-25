@@ -151,7 +151,6 @@ All paths are prefixed as shown (no `/v1` in the current frontend).
 | GET | `/api/customer/dashboard-stats` | customer | Aggregates for dashboard cards |
 | GET | `/api/customer/bookings` | customer | List bookings with display fields expected by `customer.bookings` route |
 | POST | `/api/customer/bookings/:id/cancel` | customer | |
-| POST | `/api/customer/bookings/:id/pay-advance` | customer | Simulated or real payment initiation later |
 | POST | `/api/customer/bookings/:id/pay-balance` | customer | |
 | POST | `/api/customer/bookings/:id/pay-full` | customer | |
 | GET | `/api/customer/quotes` | customer | Pending quotes for this customer’s leads; each item includes `vendor`, `route`, `bus`, `price`, `amount`, `quoteSubtotal`, `gstAmount`, `totalWithGst`, `rating`, `responseTime`, `responseMinutes`, `inclusions` |

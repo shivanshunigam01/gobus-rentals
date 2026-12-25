@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { Button } from "@/components/ui/button";
 import { COMPANY } from "@/lib/company";
 import { buildPageMeta } from "@/lib/seo/buildMeta";
-import { faqPageSchema, productBusMarketplaceSchema } from "@/lib/seo/schemas";
+import { faqPageSchema } from "@/lib/seo/schemas";
 import { fleetImages } from "@/lib/media";
 import { VEHICLE_CATALOG } from "@/lib/vehicle-catalog";
 import { Badge } from "@/components/ui/badge";
@@ -54,7 +54,6 @@ export const Route = createFileRoute("/bus-types-for-hire")({
     return {
       meta: [
         ...meta,
-        { "script:ld+json": productBusMarketplaceSchema() },
         { "script:ld+json": faqPageSchema(faqs.map((f) => ({ question: f.question, answer: f.answer }))) },
       ],
       links,

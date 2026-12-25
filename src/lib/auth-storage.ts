@@ -1,5 +1,7 @@
 const TOKEN = "lbr_token";
 const USER = "lbr_user";
+/** Fired in this tab when the session ends, so open dashboards can send the user to login. */
+export const AUTH_CLEARED_EVENT = "lbr-auth-cleared";
 
 export type StoredUser = {
   id: string;
@@ -21,8 +23,10 @@ export function setAuth(token: string, user: StoredUser) {
 }
 
 export function clearAuth() {
+  if (typeof window === "undefined") return;
   localStorage.removeItem(TOKEN);
   localStorage.removeItem(USER);
+  window.dispatchEvent(new Event(AUTH_CLEARED_EVENT));
 }
 
 export function getStoredUser(): StoredUser | null {

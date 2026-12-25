@@ -10,6 +10,7 @@ import { Switch } from "@/components/ui/switch";
 import { Percent, Clock, Globe, Receipt } from "lucide-react";
 import { api } from "@/lib/api";
 import { panelPage } from "@/lib/panel-page";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/admin/settings")({
   component: AdminSettings,
@@ -25,6 +26,8 @@ type SettingsRes = {
   gstNumber: string;
   gstEnabled: boolean;
   gstPercentage: number;
+  instantBookingEnabled?: boolean;
+  advancePercent?: number;
   commissionPercent: number;
   quoteWindowHours: number;
   payoutType: string;
@@ -43,6 +46,8 @@ function AdminSettings() {
   const [gstNumber, setGstNumber] = useState("");
   const [gstEnabled, setGstEnabled] = useState(true);
   const [gstPercentage, setGstPercentage] = useState("18");
+  const [instantBooking, setInstantBooking] = useState(true);
+  const [advancePercent, setAdvancePercent] = useState("30");
   const [minBooking, setMinBooking] = useState("2000");
   const [minKm, setMinKm] = useState("250");
 
@@ -63,6 +68,8 @@ function AdminSettings() {
       setGstNumber(data.gstNumber ?? "");
       setGstEnabled(!!data.gstEnabled);
       setGstPercentage(String(data.gstPercentage ?? 18));
+      setInstantBooking(data.instantBookingEnabled !== false);
+      setAdvancePercent(String(data.advancePercent ?? 30));
     }
   }, [data]);
 
@@ -81,6 +88,8 @@ function AdminSettings() {
           gstNumber,
           gstEnabled,
           gstPercentage: Number(gstPercentage),
+          instantBookingEnabled: instantBooking,
+          advancePercent: Math.min(100, Math.max(1, Number(advancePercent) || 30)),
         }),
       }),
     onSuccess: () => {
@@ -95,7 +104,7 @@ function AdminSettings() {
       <h1 className="font-display text-2xl font-bold text-foreground mb-1">Platform Settings</h1>
       <p className="text-muted-foreground text-sm mb-6">Company profile, GST, commission, and payouts (CMS-facing)</p>
 
-      {isLoading ? <p className="text-sm text-muted-foreground">Loading…</p> : null}
+      {isLoading ? <PageLoader compact /> : null}
 
       <div className="space-y-6">
         <div className="bg-card rounded-xl border border-border p-6">
@@ -152,6 +161,21 @@ function AdminSettings() {
         </div>
 
         <div className="bg-card rounded-xl border border-border p-6">
+          <h3 className="font-display font-semibold text-foreground mb-4">Online booking</h3>
+          <div className="flex items-center justify-between gap-4 mb-4">
+            <div>
+              <Label htmlFor="instant-on" className="text-foreground">Show fares and take payment on the website</Label>
+              <p className="text-xs text-muted-foreground">When off, customers can only send a request. Prices come from Vehicles &amp; Prices.</p>
+            </div>
+            <Switch id="instant-on" checked={instantBooking} onCheckedChange={setInstantBooking} />
+          </div>
+          <div className="space-y-2 max-w-xs">
+            <Label htmlFor="advance-pct">Part payment to confirm (%)</Label>
+            <Input id="advance-pct" type="number" min={1} max={100} value={advancePercent} onChange={(e) => setAdvancePercent(e.target.value)} />
+          </div>
+        </div>
+
+        <div className="bg-card rounded-xl border border-border p-6">
           <h3 className="font-display font-semibold text-foreground mb-4 flex items-center gap-2">
             <Percent className="w-5 h-5 text-primary" /> Commission &amp; quotes
           </h3>
@@ -186,7 +210,7 @@ function AdminSettings() {
           </div>
         </div>
 
-        <Button size="lg" type="button" disabled={mut.isPending} onClick={() => mut.mutate()}>
+        <Button size="lg" type="button" disabled={mut.isPending} loading={mut.isPending} onClick={() => mut.mutate()}>
           {mut.isPending ? "Saving…" : "Save settings"}
         </Button>
       </div>

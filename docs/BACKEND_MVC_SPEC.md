@@ -265,7 +265,6 @@ Optional `Authorization`: if customer token present, attach `customerId` to lead
 | GET | `/api/customer/dashboard-stats` | |
 | GET | `/api/customer/bookings` | List + amounts as strings for display (see mock) |
 | POST | `/api/customer/bookings/:id/cancel` | |
-| POST | `/api/customer/bookings/:id/pay-advance` | Optional shortcut; real money via Razorpay below |
 | POST | `/api/customer/bookings/:id/pay-balance` | |
 | POST | `/api/customer/bookings/:id/pay-full` | |
 | GET | `/api/customer/quotes` | |

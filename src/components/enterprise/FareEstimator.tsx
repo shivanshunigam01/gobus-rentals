@@ -68,7 +68,7 @@ export function FareEstimator() {
       <Button
         type="button"
         className="mt-4"
-        disabled={!origin || !destination || mut.isPending}
+        disabled={!origin || !destination || mut.isPending} loading={mut.isPending}
         onClick={() => mut.mutate()}
       >
         {mut.isPending ? "Calculating…" : "Estimate fare"}

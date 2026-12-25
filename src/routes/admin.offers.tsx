@@ -11,6 +11,7 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "
 import { api } from "@/lib/api";
 import { panelPage, panelStatePadding } from "@/lib/panel-page";
 import { getToken } from "@/lib/auth-storage";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/admin/offers")({
   component: AdminOffers,
@@ -89,7 +90,7 @@ function AdminOffers() {
     onError: (e: Error) => toast.error(e.message),
   });
 
-  if (isLoading) return <div className={`${panelStatePadding} text-sm text-muted-foreground`}>Loading…</div>;
+  if (isLoading) return <PageLoader />;
   if (error) return <div className={`${panelStatePadding} text-sm text-destructive`}>{(error as Error).message}</div>;
 
   return (
@@ -211,7 +212,7 @@ function AdminOffers() {
             </div>
           </div>
           <DialogFooter>
-            <Button type="button" disabled={save.isPending || !form.title} onClick={() => save.mutate()}>
+            <Button type="button" disabled={save.isPending || !form.title} loading={save.isPending} onClick={() => save.mutate()}>
               Create
             </Button>
           </DialogFooter>

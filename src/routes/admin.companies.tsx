@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { api } from "@/lib/api";
 import { panelPage, panelStatePadding } from "@/lib/panel-page";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/admin/companies")({
   component: AdminCompanies,
@@ -84,7 +85,7 @@ function AdminCompanies() {
     onError: (e: Error) => toast.error(e.message),
   });
 
-  if (isLoading) return <div className={`${panelStatePadding} text-sm text-muted-foreground`}>Loading…</div>;
+  if (isLoading) return <PageLoader />;
   if (error) return <div className={`${panelStatePadding} text-sm text-destructive`}>{(error as Error).message}</div>;
 
   return (
@@ -192,7 +193,7 @@ function AdminCompanies() {
               <p className="font-medium">Add contract</p>
               <Input value={contractTitle} onChange={(e) => setContractTitle(e.target.value)} placeholder="Title" />
               <Input value={contractDiscount} onChange={(e) => setContractDiscount(e.target.value)} placeholder="Discount %" />
-              <Button type="button" size="sm" disabled={addContract.isPending} onClick={() => addContract.mutate()}>
+              <Button type="button" size="sm" disabled={addContract.isPending} loading={addContract.isPending} onClick={() => addContract.mutate()}>
                 Create contract
               </Button>
               <p className="text-xs text-muted-foreground">

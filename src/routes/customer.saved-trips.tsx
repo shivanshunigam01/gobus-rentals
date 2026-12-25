@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { api } from "@/lib/api";
 import { panelPage, panelStatePadding } from "@/lib/panel-page";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/customer/saved-trips")({
   component: CustomerSavedTrips,
@@ -42,7 +43,7 @@ function CustomerSavedTrips() {
     onError: (e: Error) => toast.error(e.message),
   });
 
-  if (isLoading) return <div className={`${panelStatePadding} text-sm text-muted-foreground`}>Loading…</div>;
+  if (isLoading) return <PageLoader />;
   if (error) return <div className={`${panelStatePadding} text-sm text-destructive`}>{(error as Error).message}</div>;
 
   return (
@@ -58,7 +59,7 @@ function CustomerSavedTrips() {
           <Label>Drop</Label>
           <Input value={drop} onChange={(e) => setDrop(e.target.value)} placeholder="Jaipur" />
         </div>
-        <Button type="button" disabled={!pickup || !drop || save.isPending} onClick={() => save.mutate()}>
+        <Button type="button" disabled={!pickup || !drop || save.isPending} loading={save.isPending} onClick={() => save.mutate()}>
           Save trip
         </Button>
       </div>

@@ -7,7 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Link } from "@tanstack/react-router";
 import { Bot, Bus, Calendar, CheckCircle2, MapPin, Users } from "lucide-react";
 import { api } from "@/lib/api";
-import { getToken } from "@/lib/auth-storage";
+import { getStoredUser, getToken } from "@/lib/auth-storage";
 import { COMPANY } from "@/lib/company";
 import { PincodeAddressField } from "@/components/booking/PincodeAddressField";
 import { BOOKING_BUS_TYPES } from "@/data/booking-bus-types";
@@ -348,7 +348,7 @@ export function BookingForm({
         ) : (
           <p className="text-sm text-muted-foreground mb-6">
             Track responses in{" "}
-            <Link to="/customer/quotes" className="text-primary hover:underline">My Quotes</Link> once vendors reply.
+            <Link to={getStoredUser()?.role === "b2b" ? "/b2b/quotes" : "/customer/quotes"} className="text-primary hover:underline">My Quotes</Link> once vendors reply.
           </p>
         )}
         <div className="flex flex-col gap-2 sm:flex-row sm:justify-center">
@@ -446,7 +446,7 @@ export function BookingForm({
             <Button
               type="button"
               size={compact ? "default" : "lg"}
-              disabled={mut.isPending}
+              disabled={mut.isPending} loading={mut.isPending}
               className="gap-2"
               onClick={() => {
                 const err = validateStep(current.key, form);

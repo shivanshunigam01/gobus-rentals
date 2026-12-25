@@ -10,6 +10,7 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "
 import { api } from "@/lib/api";
 import { panelPage, panelStatePadding } from "@/lib/panel-page";
 import { slugify } from "@/lib/slugify";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/admin/blog-tags")({
   component: AdminBlogTags,
@@ -57,7 +58,7 @@ function AdminBlogTags() {
   });
 
   return (
-    <div className={panelPage}>
+    <div className={panelPage.standard}>
       <div className="flex justify-between mb-6">
         <h1 className="text-2xl font-bold">Blog Tags</h1>
         <Button
@@ -72,7 +73,7 @@ function AdminBlogTags() {
           <Plus className="w-4 h-4" /> Add
         </Button>
       </div>
-      {isLoading && <p className={panelStatePadding}>Loading…</p>}
+      {isLoading && <PageLoader compact />}
       <div className="space-y-2">
         {(data?.items || []).map((row) => {
           const id = String(row._id || row.id);

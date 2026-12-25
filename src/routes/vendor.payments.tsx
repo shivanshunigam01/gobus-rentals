@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { panelPage, panelStatePadding } from "@/lib/panel-page";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/vendor/payments")({
   component: VendorPayments,
@@ -14,10 +15,10 @@ function VendorPayments() {
       api<{ balanceDisplay: string; transactions: any[] }>("/api/vendor/wallet"),
   });
 
-  if (isLoading) return <div className={panelStatePadding}>Loading wallet…</div>;
+  if (isLoading) return <PageLoader label="Loading wallet…" />;
 
   return (
-    <div className={panelPage}>
+    <div className={panelPage.standard}>
       <h1 className="text-2xl font-bold mb-1">Payments & Wallet</h1>
       <p className="text-muted-foreground text-sm mb-6">Track credits, debits, and payouts</p>
       <div className="rounded-xl border bg-card p-6 mb-6">

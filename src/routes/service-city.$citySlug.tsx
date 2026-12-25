@@ -5,7 +5,7 @@ import { getServiceCityPage } from "@/data/service-city-pages";
 export const Route = createFileRoute("/service-city/$citySlug")({
   beforeLoad: ({ params }) => {
     if (!getServiceCityPage(params.citySlug)) {
-      throw redirect({ to: "/bus-rental" });
+      throw redirect({ to: "/locations" });
     }
     throw redirect({
       to: "/$seoSlug",

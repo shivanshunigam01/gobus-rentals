@@ -12,6 +12,7 @@ import { CalendarDays, Clock3, Search } from "lucide-react";
 import { api } from "@/lib/api";
 import { fetchBlogs, type BlogPost } from "@/lib/api/content";
 import { cloudinaryUrl } from "@/lib/cloudinary";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/blog")({
   component: BlogIndex,
@@ -101,7 +102,7 @@ function BlogIndex() {
                 ))}
               </div>
 
-              {blogsQ.isLoading && <p>Loading…</p>}
+              {blogsQ.isLoading && <PageLoader compact />}
               <div className="space-y-4">
                 {(blogsQ.data?.items || []).map((post: BlogPost) => (
                   <Link

@@ -118,15 +118,15 @@ function BusRentalGuidesPage() {
 
           <h2 className="font-display text-2xl font-semibold mt-10 mb-3">Programmatic city pages</h2>
           <p className="text-muted-foreground leading-relaxed mb-6">
-            Browse 400+ city landings (e.g.{" "}
-            <Link to="/$seoSlug" params={{ seoSlug: "delhi-bus-rental" }} className="text-primary hover:underline">
+            Browse City pages (e.g.{" "}
+            <Link to="/$seoSlug" params={{ seoSlug: "delhi" }} className="text-primary hover:underline">
               Delhi
             </Link>
             ,{" "}
-            <Link to="/$seoSlug" params={{ seoSlug: "mumbai-bus-rental" }} className="text-primary hover:underline">
+            <Link to="/$seoSlug" params={{ seoSlug: "mumbai" }} className="text-primary hover:underline">
               Mumbai
             </Link>
-            ) from our <Link to="/bus-rental" className="text-primary hover:underline">bus rental cities</Link> hub.
+            ) from our <Link to="/locations" className="text-primary hover:underline">bus rental cities</Link> hub.
           </p>
 
           <h2 className="font-display text-2xl font-semibold mt-10 mb-4">FAQs</h2>

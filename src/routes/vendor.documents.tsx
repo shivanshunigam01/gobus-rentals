@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { api } from "@/lib/api";
 import { panelPage, panelStatePadding } from "@/lib/panel-page";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/vendor/documents")({
   component: VendorDocuments,
@@ -42,7 +43,7 @@ function VendorDocuments() {
     onError: (e: Error) => toast.error(e.message || "Document upload failed"),
   });
 
-  if (isLoading) return <div className={panelStatePadding}>Loading documents…</div>;
+  if (isLoading) return <PageLoader label="Loading documents…" />;
   const docs = data?.documents || {};
 
   return (
@@ -87,7 +88,7 @@ function VendorDocuments() {
       <div className="mt-4">
         <Button
           variant="outline"
-          disabled={uploadMut.isPending}
+          disabled={uploadMut.isPending} loading={uploadMut.isPending}
           onClick={() => {
             const input = document.createElement("input");
             input.type = "file";

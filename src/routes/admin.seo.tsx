@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/admin/seo")({
   component: AdminSeoPage,
@@ -118,7 +119,7 @@ function AdminSeoPage() {
               placeholder="content value only"
             />
           </div>
-          <Button onClick={() => saveSite.mutate()} disabled={saveSite.isPending}>
+          <Button onClick={() => saveSite.mutate()} disabled={saveSite.isPending} loading={saveSite.isPending}>
             Save site SEO
           </Button>
         </TabsContent>
@@ -136,7 +137,7 @@ function AdminSeoPage() {
             <Label>Meta / Facebook Pixel ID</Label>
             <Input defaultValue={String(site.facebookPixelId || "")} onChange={(e) => setField("facebookPixelId", e.target.value)} />
           </div>
-          <Button onClick={() => saveSite.mutate()} disabled={saveSite.isPending}>
+          <Button onClick={() => saveSite.mutate()} disabled={saveSite.isPending} loading={saveSite.isPending}>
             Save tracking
           </Button>
         </TabsContent>
@@ -149,7 +150,7 @@ function AdminSeoPage() {
             defaultValue={String(site.robotsTxtBody || "")}
             onChange={(e) => setField("robotsTxtBody", e.target.value)}
           />
-          <Button onClick={() => saveSite.mutate()} disabled={saveSite.isPending}>
+          <Button onClick={() => saveSite.mutate()} disabled={saveSite.isPending} loading={saveSite.isPending}>
             Save robots.txt
           </Button>
         </TabsContent>
@@ -165,7 +166,7 @@ function AdminSeoPage() {
               <Input value={toPath} onChange={(e) => setToPath(e.target.value)} placeholder="/new-url" />
             </div>
           </div>
-          <Button onClick={() => saveRedirect.mutate()} disabled={!fromPath || !toPath || saveRedirect.isPending}>
+          <Button onClick={() => saveRedirect.mutate()} disabled={!fromPath || !toPath || saveRedirect.isPending} loading={saveRedirect.isPending}>
             Add 301 redirect
           </Button>
           <ul className="text-sm space-y-2 mt-4">
@@ -179,7 +180,7 @@ function AdminSeoPage() {
 
         <TabsContent value="orphans">
           {orphansQ.isLoading ? (
-            <p className="text-sm text-muted-foreground">Loading…</p>
+            <PageLoader compact />
           ) : (
             <div>
               <p className="text-sm mb-3">
@@ -198,7 +199,7 @@ function AdminSeoPage() {
           <p className="text-sm text-muted-foreground">
             Regenerate Tier-1 intent×city programmatic pages from active SeoIntent × SeoLocation rows.
           </p>
-          <Button onClick={() => generate.mutate()} disabled={generate.isPending}>
+          <Button onClick={() => generate.mutate()} disabled={generate.isPending} loading={generate.isPending}>
             Generate programmatic SEO pages
           </Button>
         </TabsContent>

@@ -6,6 +6,7 @@ import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { fetchServices } from "@/lib/api/content";
 import { buildPageMeta } from "@/lib/seo/buildMeta";
 import { COMPANY } from "@/lib/company";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/services/")({
   component: ServicesHub,
@@ -44,7 +45,7 @@ function ServicesHub() {
             </Link>{" "}
             solutions.
           </p>
-          {isLoading && <p>Loading…</p>}
+          {isLoading && <PageLoader compact />}
           <div className="grid sm:grid-cols-2 gap-4">
             {data.map((p) => (
               <Link

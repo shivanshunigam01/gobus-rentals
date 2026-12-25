@@ -393,7 +393,7 @@ function VendorRegisterPage() {
                     <p className="text-xs text-white/50">Sent via SMTP to your email</p>
                   </div>
                   <div className="flex gap-2">
-                    <Button type="button" variant="outline" className="border-white/20 bg-transparent" disabled={sendOtpMut.isPending || !f.email} onClick={() => sendOtpMut.mutate()}>
+                    <Button type="button" variant="outline" className="border-white/20 bg-transparent" disabled={sendOtpMut.isPending || !f.email} loading={sendOtpMut.isPending} onClick={() => sendOtpMut.mutate()}>
                       {otpSent ? "Resend OTP" : "Send OTP"}
                     </Button>
                     {otpVerified && <span className="text-emerald-300 text-sm self-center flex items-center gap-1"><CheckCircle2 className="w-4 h-4" /> Verified</span>}
@@ -401,7 +401,7 @@ function VendorRegisterPage() {
                   {otpSent && !otpVerified && (
                     <div className="flex gap-2">
                       <Input className="bg-white/5 border-white/15 tracking-widest" value={otpCode} onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="Enter 6-digit OTP" />
-                      <Button type="button" onClick={() => verifyOtpMut.mutate()} disabled={otpCode.length < 4 || verifyOtpMut.isPending}>Verify</Button>
+                      <Button type="button" onClick={() => verifyOtpMut.mutate()} disabled={otpCode.length < 4 || verifyOtpMut.isPending} loading={verifyOtpMut.isPending}>Verify</Button>
                     </div>
                   )}
                   {import.meta.env.DEV && devCode && !otpVerified ? (
@@ -409,7 +409,7 @@ function VendorRegisterPage() {
                   ) : null}
                 </div>
 
-                <Button className="w-full gap-2 bg-amber-400 text-neutral-950 hover:bg-amber-300" disabled={!canContinueStep1 || registerMut.isPending} onClick={() => registerMut.mutate()}>
+                <Button className="w-full gap-2 bg-amber-400 text-neutral-950 hover:bg-amber-300" disabled={!canContinueStep1 || registerMut.isPending} loading={registerMut.isPending} onClick={() => registerMut.mutate()}>
                   Next Step for Becoming a Vendor <ArrowRight className="w-4 h-4" />
                 </Button>
                 <p className="text-[11px] text-white/50 text-center">
@@ -453,7 +453,7 @@ function VendorRegisterPage() {
                   <Button type="button" variant="outline" className="border-white/20 bg-transparent" onClick={() => setStep(1)}>
                     <ArrowLeft className="w-4 h-4 mr-1" /> Back
                   </Button>
-                  <Button className="flex-1 bg-amber-400 text-neutral-950 hover:bg-amber-300" disabled={!f.address || !f.city || !f.state || !f.pin || addressMut.isPending} onClick={() => addressMut.mutate()}>
+                  <Button className="flex-1 bg-amber-400 text-neutral-950 hover:bg-amber-300" disabled={!f.address || !f.city || !f.state || !f.pin || addressMut.isPending} loading={addressMut.isPending} onClick={() => addressMut.mutate()}>
                     Continue <ArrowRight className="w-4 h-4 ml-1" />
                   </Button>
                 </div>
@@ -581,7 +581,7 @@ function VendorRegisterPage() {
                   </Button>
                   <Button
                     className="flex-1 bg-amber-400 text-neutral-950 hover:bg-amber-300"
-                    disabled={!fleetForm.registrationNumber || !fleetForm.seats || fleetMut.isPending}
+                    disabled={!fleetForm.registrationNumber || !fleetForm.seats || fleetMut.isPending} loading={fleetMut.isPending}
                     onClick={() => fleetMut.mutate()}
                   >
                     Submit Application <Building2 className="w-4 h-4 ml-1" />

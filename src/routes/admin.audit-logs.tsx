@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Input } from "@/components/ui/input";
 import { api } from "@/lib/api";
 import { panelPage, panelStatePadding } from "@/lib/panel-page";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/admin/audit-logs")({
   component: AdminAuditLogs,
@@ -16,7 +17,7 @@ function AdminAuditLogs() {
     queryFn: () =>
       api<{ items: Array<Record<string, unknown>> }>(`/api/admin/audit-logs${q ? `?q=${encodeURIComponent(q)}` : ""}`),
   });
-  if (isLoading) return <div className={`${panelStatePadding} text-sm text-muted-foreground`}>Loading…</div>;
+  if (isLoading) return <PageLoader />;
   if (error) return <div className={`${panelStatePadding} text-sm text-destructive`}>{(error as Error).message}</div>;
 
   return (

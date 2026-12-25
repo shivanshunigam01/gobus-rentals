@@ -4,6 +4,7 @@ import { Bus, ClipboardList, IndianRupee, Star, TrendingUp, Users, ArrowRight } 
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
 import { panelPage, panelStatePadding } from "@/lib/panel-page";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export const Route = createFileRoute("/vendor/dashboard")({
   component: VendorDashboard,
@@ -39,7 +40,7 @@ function VendorDashboard() {
     queryFn: () => api<any>("/api/vendor/profile"),
   });
 
-  if (isLoading) return <div className={`${panelStatePadding} text-sm text-muted-foreground`}>Loading dashboard…</div>;
+  if (isLoading) return <PageLoader label="Loading dashboard…" />;
   if (error) return <div className={`${panelStatePadding} text-sm text-destructive`}>{(error as Error).message}</div>;
 
   const profile = profileQ.data;

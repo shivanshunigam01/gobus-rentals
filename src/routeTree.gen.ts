@@ -22,13 +22,16 @@ import { Route as BusTypesRouteImport } from './routes/bus-types'
 import { Route as BusTypesForHireRouteImport } from './routes/bus-types-for-hire'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CustomerRouteImport } from './routes/customer'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as GuidesRouteImport } from './routes/guides'
+import { Route as LocationsRouteImport } from './routes/locations'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as PhotoCreditsRouteImport } from './routes/photo-credits'
 import { Route as RoutesRouteImport } from './routes/routes'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as SitemapRouteImport } from './routes/sitemap'
 import { Route as VendorRouteImport } from './routes/vendor'
-import { Route as SeoSlugBusTypeSlugRouteImport } from './routes/$seoSlug.$busTypeSlug'
+import { Route as SeoSlugBusTypeSlugRouteImport } from './routes/$seoSlug_.$busTypeSlug'
 import { Route as AdminActivityRouteImport } from './routes/admin.activity'
 import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
 import { Route as AdminAuditLogsRouteImport } from './routes/admin.audit-logs'
@@ -37,12 +40,15 @@ import { Route as AdminBlogTagsRouteImport } from './routes/admin.blog-tags'
 import { Route as AdminBlogsRouteImport } from './routes/admin.blogs'
 import { Route as AdminBookingsRouteImport } from './routes/admin.bookings'
 import { Route as AdminCalendarRouteImport } from './routes/admin.calendar'
+import { Route as AdminCategoriesRouteImport } from './routes/admin.categories'
+import { Route as AdminCitiesRouteImport } from './routes/admin.cities'
 import { Route as AdminCmsRouteImport } from './routes/admin.cms'
 import { Route as AdminCompaniesRouteImport } from './routes/admin.companies'
 import { Route as AdminCustomersRouteImport } from './routes/admin.customers'
 import { Route as AdminDashboardRouteImport } from './routes/admin.dashboard'
 import { Route as AdminDriversRouteImport } from './routes/admin.drivers'
 import { Route as AdminFaqsRouteImport } from './routes/admin.faqs'
+import { Route as AdminLeadsRouteImport } from './routes/admin.leads'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as AdminNotificationsRouteImport } from './routes/admin.notifications'
 import { Route as AdminOffersRouteImport } from './routes/admin.offers'
@@ -62,6 +68,7 @@ import { Route as B2bEmployeesRouteImport } from './routes/b2b.employees'
 import { Route as B2bFavouritesRouteImport } from './routes/b2b.favourites'
 import { Route as B2bInvoicesRouteImport } from './routes/b2b.invoices'
 import { Route as B2bPaymentsRouteImport } from './routes/b2b.payments'
+import { Route as B2bQuotesRouteImport } from './routes/b2b.quotes'
 import { Route as B2bRegisterRouteImport } from './routes/b2b.register'
 import { Route as B2bTripsRouteImport } from './routes/b2b.trips'
 import { Route as B2bWalletRouteImport } from './routes/b2b.wallet'
@@ -98,7 +105,8 @@ import { Route as VendorPaymentsRouteImport } from './routes/vendor.payments'
 import { Route as VendorProfileRouteImport } from './routes/vendor.profile'
 import { Route as VendorQuotesRouteImport } from './routes/vendor.quotes'
 import { Route as VendorRegisterRouteImport } from './routes/vendor.register'
-import { Route as SeoSlugRentalBusTypeSlugRouteImport } from './routes/$seoSlug.rental.$busTypeSlug'
+import { Route as SeoSlugBusTypeSlugVehicleSlugRouteImport } from './routes/$seoSlug_.$busTypeSlug_.$vehicleSlug'
+import { Route as SeoSlugRentalBusTypeSlugRouteImport } from './routes/$seoSlug_.rental.$busTypeSlug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -165,14 +173,29 @@ const CustomerRoute = CustomerRouteImport.update({
   path: '/customer',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GuidesRoute = GuidesRouteImport.update({
   id: '/guides',
   path: '/guides',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LocationsRoute = LocationsRouteImport.update({
+  id: '/locations',
+  path: '/locations',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PhotoCreditsRoute = PhotoCreditsRouteImport.update({
+  id: '/photo-credits',
+  path: '/photo-credits',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RoutesRoute = RoutesRouteImport.update({
@@ -196,9 +219,9 @@ const VendorRoute = VendorRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const SeoSlugBusTypeSlugRoute = SeoSlugBusTypeSlugRouteImport.update({
-  id: '/$busTypeSlug',
-  path: '/$busTypeSlug',
-  getParentRoute: () => SeoSlugRoute,
+  id: '/$seoSlug_/$busTypeSlug',
+  path: '/$seoSlug/$busTypeSlug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AdminActivityRoute = AdminActivityRouteImport.update({
   id: '/activity',
@@ -240,6 +263,16 @@ const AdminCalendarRoute = AdminCalendarRouteImport.update({
   path: '/calendar',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminCategoriesRoute = AdminCategoriesRouteImport.update({
+  id: '/categories',
+  path: '/categories',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminCitiesRoute = AdminCitiesRouteImport.update({
+  id: '/cities',
+  path: '/cities',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminCmsRoute = AdminCmsRouteImport.update({
   id: '/cms',
   path: '/cms',
@@ -268,6 +301,11 @@ const AdminDriversRoute = AdminDriversRouteImport.update({
 const AdminFaqsRoute = AdminFaqsRouteImport.update({
   id: '/faqs',
   path: '/faqs',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminLeadsRoute = AdminLeadsRouteImport.update({
+  id: '/leads',
+  path: '/leads',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminLoginRoute = AdminLoginRouteImport.update({
@@ -363,6 +401,11 @@ const B2bInvoicesRoute = B2bInvoicesRouteImport.update({
 const B2bPaymentsRoute = B2bPaymentsRouteImport.update({
   id: '/payments',
   path: '/payments',
+  getParentRoute: () => B2bRoute,
+} as any)
+const B2bQuotesRoute = B2bQuotesRouteImport.update({
+  id: '/quotes',
+  path: '/quotes',
   getParentRoute: () => B2bRoute,
 } as any)
 const B2bRegisterRoute = B2bRegisterRouteImport.update({
@@ -546,16 +589,22 @@ const VendorRegisterRoute = VendorRegisterRouteImport.update({
   path: '/register',
   getParentRoute: () => VendorRoute,
 } as any)
+const SeoSlugBusTypeSlugVehicleSlugRoute =
+  SeoSlugBusTypeSlugVehicleSlugRouteImport.update({
+    id: '/$seoSlug_/$busTypeSlug_/$vehicleSlug',
+    path: '/$seoSlug/$busTypeSlug/$vehicleSlug',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const SeoSlugRentalBusTypeSlugRoute =
   SeoSlugRentalBusTypeSlugRouteImport.update({
-    id: '/rental/$busTypeSlug',
-    path: '/rental/$busTypeSlug',
-    getParentRoute: () => SeoSlugRoute,
+    id: '/$seoSlug_/rental/$busTypeSlug',
+    path: '/$seoSlug/rental/$busTypeSlug',
+    getParentRoute: () => rootRouteImport,
   } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/$seoSlug': typeof SeoSlugRouteWithChildren
+  '/$seoSlug': typeof SeoSlugRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
   '/b2b': typeof B2bRouteWithChildren
@@ -567,8 +616,11 @@ export interface FileRoutesByFullPath {
   '/bus-types-for-hire': typeof BusTypesForHireRoute
   '/contact': typeof ContactRoute
   '/customer': typeof CustomerRouteWithChildren
+  '/forgot-password': typeof ForgotPasswordRoute
   '/guides': typeof GuidesRoute
+  '/locations': typeof LocationsRoute
   '/login': typeof LoginRoute
+  '/photo-credits': typeof PhotoCreditsRoute
   '/routes': typeof RoutesRoute
   '/signup': typeof SignupRoute
   '/sitemap': typeof SitemapRoute
@@ -582,12 +634,15 @@ export interface FileRoutesByFullPath {
   '/admin/blogs': typeof AdminBlogsRoute
   '/admin/bookings': typeof AdminBookingsRoute
   '/admin/calendar': typeof AdminCalendarRoute
+  '/admin/categories': typeof AdminCategoriesRoute
+  '/admin/cities': typeof AdminCitiesRoute
   '/admin/cms': typeof AdminCmsRoute
   '/admin/companies': typeof AdminCompaniesRoute
   '/admin/customers': typeof AdminCustomersRoute
   '/admin/dashboard': typeof AdminDashboardRoute
   '/admin/drivers': typeof AdminDriversRoute
   '/admin/faqs': typeof AdminFaqsRoute
+  '/admin/leads': typeof AdminLeadsRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/notifications': typeof AdminNotificationsRoute
   '/admin/offers': typeof AdminOffersRoute
@@ -607,6 +662,7 @@ export interface FileRoutesByFullPath {
   '/b2b/favourites': typeof B2bFavouritesRoute
   '/b2b/invoices': typeof B2bInvoicesRoute
   '/b2b/payments': typeof B2bPaymentsRoute
+  '/b2b/quotes': typeof B2bQuotesRoute
   '/b2b/register': typeof B2bRegisterRoute
   '/b2b/trips': typeof B2bTripsRoute
   '/b2b/wallet': typeof B2bWalletRoute
@@ -643,11 +699,12 @@ export interface FileRoutesByFullPath {
   '/corporate/': typeof CorporateIndexRoute
   '/industries/': typeof IndustriesIndexRoute
   '/services/': typeof ServicesIndexRoute
+  '/$seoSlug/$busTypeSlug/$vehicleSlug': typeof SeoSlugBusTypeSlugVehicleSlugRoute
   '/$seoSlug/rental/$busTypeSlug': typeof SeoSlugRentalBusTypeSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/$seoSlug': typeof SeoSlugRouteWithChildren
+  '/$seoSlug': typeof SeoSlugRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
   '/b2b': typeof B2bRouteWithChildren
@@ -659,8 +716,11 @@ export interface FileRoutesByTo {
   '/bus-types-for-hire': typeof BusTypesForHireRoute
   '/contact': typeof ContactRoute
   '/customer': typeof CustomerRouteWithChildren
+  '/forgot-password': typeof ForgotPasswordRoute
   '/guides': typeof GuidesRoute
+  '/locations': typeof LocationsRoute
   '/login': typeof LoginRoute
+  '/photo-credits': typeof PhotoCreditsRoute
   '/routes': typeof RoutesRoute
   '/signup': typeof SignupRoute
   '/sitemap': typeof SitemapRoute
@@ -674,12 +734,15 @@ export interface FileRoutesByTo {
   '/admin/blogs': typeof AdminBlogsRoute
   '/admin/bookings': typeof AdminBookingsRoute
   '/admin/calendar': typeof AdminCalendarRoute
+  '/admin/categories': typeof AdminCategoriesRoute
+  '/admin/cities': typeof AdminCitiesRoute
   '/admin/cms': typeof AdminCmsRoute
   '/admin/companies': typeof AdminCompaniesRoute
   '/admin/customers': typeof AdminCustomersRoute
   '/admin/dashboard': typeof AdminDashboardRoute
   '/admin/drivers': typeof AdminDriversRoute
   '/admin/faqs': typeof AdminFaqsRoute
+  '/admin/leads': typeof AdminLeadsRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/notifications': typeof AdminNotificationsRoute
   '/admin/offers': typeof AdminOffersRoute
@@ -699,6 +762,7 @@ export interface FileRoutesByTo {
   '/b2b/favourites': typeof B2bFavouritesRoute
   '/b2b/invoices': typeof B2bInvoicesRoute
   '/b2b/payments': typeof B2bPaymentsRoute
+  '/b2b/quotes': typeof B2bQuotesRoute
   '/b2b/register': typeof B2bRegisterRoute
   '/b2b/trips': typeof B2bTripsRoute
   '/b2b/wallet': typeof B2bWalletRoute
@@ -735,12 +799,13 @@ export interface FileRoutesByTo {
   '/corporate': typeof CorporateIndexRoute
   '/industries': typeof IndustriesIndexRoute
   '/services': typeof ServicesIndexRoute
+  '/$seoSlug/$busTypeSlug/$vehicleSlug': typeof SeoSlugBusTypeSlugVehicleSlugRoute
   '/$seoSlug/rental/$busTypeSlug': typeof SeoSlugRentalBusTypeSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/$seoSlug': typeof SeoSlugRouteWithChildren
+  '/$seoSlug': typeof SeoSlugRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
   '/b2b': typeof B2bRouteWithChildren
@@ -752,13 +817,16 @@ export interface FileRoutesById {
   '/bus-types-for-hire': typeof BusTypesForHireRoute
   '/contact': typeof ContactRoute
   '/customer': typeof CustomerRouteWithChildren
+  '/forgot-password': typeof ForgotPasswordRoute
   '/guides': typeof GuidesRoute
+  '/locations': typeof LocationsRoute
   '/login': typeof LoginRoute
+  '/photo-credits': typeof PhotoCreditsRoute
   '/routes': typeof RoutesRoute
   '/signup': typeof SignupRoute
   '/sitemap': typeof SitemapRoute
   '/vendor': typeof VendorRouteWithChildren
-  '/$seoSlug/$busTypeSlug': typeof SeoSlugBusTypeSlugRoute
+  '/$seoSlug_/$busTypeSlug': typeof SeoSlugBusTypeSlugRoute
   '/admin/activity': typeof AdminActivityRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/audit-logs': typeof AdminAuditLogsRoute
@@ -767,12 +835,15 @@ export interface FileRoutesById {
   '/admin/blogs': typeof AdminBlogsRoute
   '/admin/bookings': typeof AdminBookingsRoute
   '/admin/calendar': typeof AdminCalendarRoute
+  '/admin/categories': typeof AdminCategoriesRoute
+  '/admin/cities': typeof AdminCitiesRoute
   '/admin/cms': typeof AdminCmsRoute
   '/admin/companies': typeof AdminCompaniesRoute
   '/admin/customers': typeof AdminCustomersRoute
   '/admin/dashboard': typeof AdminDashboardRoute
   '/admin/drivers': typeof AdminDriversRoute
   '/admin/faqs': typeof AdminFaqsRoute
+  '/admin/leads': typeof AdminLeadsRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/notifications': typeof AdminNotificationsRoute
   '/admin/offers': typeof AdminOffersRoute
@@ -792,6 +863,7 @@ export interface FileRoutesById {
   '/b2b/favourites': typeof B2bFavouritesRoute
   '/b2b/invoices': typeof B2bInvoicesRoute
   '/b2b/payments': typeof B2bPaymentsRoute
+  '/b2b/quotes': typeof B2bQuotesRoute
   '/b2b/register': typeof B2bRegisterRoute
   '/b2b/trips': typeof B2bTripsRoute
   '/b2b/wallet': typeof B2bWalletRoute
@@ -828,7 +900,8 @@ export interface FileRoutesById {
   '/corporate/': typeof CorporateIndexRoute
   '/industries/': typeof IndustriesIndexRoute
   '/services/': typeof ServicesIndexRoute
-  '/$seoSlug/rental/$busTypeSlug': typeof SeoSlugRentalBusTypeSlugRoute
+  '/$seoSlug_/$busTypeSlug_/$vehicleSlug': typeof SeoSlugBusTypeSlugVehicleSlugRoute
+  '/$seoSlug_/rental/$busTypeSlug': typeof SeoSlugRentalBusTypeSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -846,8 +919,11 @@ export interface FileRouteTypes {
     | '/bus-types-for-hire'
     | '/contact'
     | '/customer'
+    | '/forgot-password'
     | '/guides'
+    | '/locations'
     | '/login'
+    | '/photo-credits'
     | '/routes'
     | '/signup'
     | '/sitemap'
@@ -861,12 +937,15 @@ export interface FileRouteTypes {
     | '/admin/blogs'
     | '/admin/bookings'
     | '/admin/calendar'
+    | '/admin/categories'
+    | '/admin/cities'
     | '/admin/cms'
     | '/admin/companies'
     | '/admin/customers'
     | '/admin/dashboard'
     | '/admin/drivers'
     | '/admin/faqs'
+    | '/admin/leads'
     | '/admin/login'
     | '/admin/notifications'
     | '/admin/offers'
@@ -886,6 +965,7 @@ export interface FileRouteTypes {
     | '/b2b/favourites'
     | '/b2b/invoices'
     | '/b2b/payments'
+    | '/b2b/quotes'
     | '/b2b/register'
     | '/b2b/trips'
     | '/b2b/wallet'
@@ -922,6 +1002,7 @@ export interface FileRouteTypes {
     | '/corporate/'
     | '/industries/'
     | '/services/'
+    | '/$seoSlug/$busTypeSlug/$vehicleSlug'
     | '/$seoSlug/rental/$busTypeSlug'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -938,8 +1019,11 @@ export interface FileRouteTypes {
     | '/bus-types-for-hire'
     | '/contact'
     | '/customer'
+    | '/forgot-password'
     | '/guides'
+    | '/locations'
     | '/login'
+    | '/photo-credits'
     | '/routes'
     | '/signup'
     | '/sitemap'
@@ -953,12 +1037,15 @@ export interface FileRouteTypes {
     | '/admin/blogs'
     | '/admin/bookings'
     | '/admin/calendar'
+    | '/admin/categories'
+    | '/admin/cities'
     | '/admin/cms'
     | '/admin/companies'
     | '/admin/customers'
     | '/admin/dashboard'
     | '/admin/drivers'
     | '/admin/faqs'
+    | '/admin/leads'
     | '/admin/login'
     | '/admin/notifications'
     | '/admin/offers'
@@ -978,6 +1065,7 @@ export interface FileRouteTypes {
     | '/b2b/favourites'
     | '/b2b/invoices'
     | '/b2b/payments'
+    | '/b2b/quotes'
     | '/b2b/register'
     | '/b2b/trips'
     | '/b2b/wallet'
@@ -1014,6 +1102,7 @@ export interface FileRouteTypes {
     | '/corporate'
     | '/industries'
     | '/services'
+    | '/$seoSlug/$busTypeSlug/$vehicleSlug'
     | '/$seoSlug/rental/$busTypeSlug'
   id:
     | '__root__'
@@ -1030,13 +1119,16 @@ export interface FileRouteTypes {
     | '/bus-types-for-hire'
     | '/contact'
     | '/customer'
+    | '/forgot-password'
     | '/guides'
+    | '/locations'
     | '/login'
+    | '/photo-credits'
     | '/routes'
     | '/signup'
     | '/sitemap'
     | '/vendor'
-    | '/$seoSlug/$busTypeSlug'
+    | '/$seoSlug_/$busTypeSlug'
     | '/admin/activity'
     | '/admin/analytics'
     | '/admin/audit-logs'
@@ -1045,12 +1137,15 @@ export interface FileRouteTypes {
     | '/admin/blogs'
     | '/admin/bookings'
     | '/admin/calendar'
+    | '/admin/categories'
+    | '/admin/cities'
     | '/admin/cms'
     | '/admin/companies'
     | '/admin/customers'
     | '/admin/dashboard'
     | '/admin/drivers'
     | '/admin/faqs'
+    | '/admin/leads'
     | '/admin/login'
     | '/admin/notifications'
     | '/admin/offers'
@@ -1070,6 +1165,7 @@ export interface FileRouteTypes {
     | '/b2b/favourites'
     | '/b2b/invoices'
     | '/b2b/payments'
+    | '/b2b/quotes'
     | '/b2b/register'
     | '/b2b/trips'
     | '/b2b/wallet'
@@ -1106,12 +1202,13 @@ export interface FileRouteTypes {
     | '/corporate/'
     | '/industries/'
     | '/services/'
-    | '/$seoSlug/rental/$busTypeSlug'
+    | '/$seoSlug_/$busTypeSlug_/$vehicleSlug'
+    | '/$seoSlug_/rental/$busTypeSlug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  SeoSlugRoute: typeof SeoSlugRouteWithChildren
+  SeoSlugRoute: typeof SeoSlugRoute
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRouteWithChildren
   B2bRoute: typeof B2bRouteWithChildren
@@ -1123,12 +1220,16 @@ export interface RootRouteChildren {
   BusTypesForHireRoute: typeof BusTypesForHireRoute
   ContactRoute: typeof ContactRoute
   CustomerRoute: typeof CustomerRouteWithChildren
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
   GuidesRoute: typeof GuidesRoute
+  LocationsRoute: typeof LocationsRoute
   LoginRoute: typeof LoginRoute
+  PhotoCreditsRoute: typeof PhotoCreditsRoute
   RoutesRoute: typeof RoutesRoute
   SignupRoute: typeof SignupRoute
   SitemapRoute: typeof SitemapRoute
   VendorRoute: typeof VendorRouteWithChildren
+  SeoSlugBusTypeSlugRoute: typeof SeoSlugBusTypeSlugRoute
   AgentLoginRoute: typeof AgentLoginRoute
   CorporateSlugRoute: typeof CorporateSlugRoute
   IndustriesSlugRoute: typeof IndustriesSlugRoute
@@ -1138,6 +1239,8 @@ export interface RootRouteChildren {
   CorporateIndexRoute: typeof CorporateIndexRoute
   IndustriesIndexRoute: typeof IndustriesIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
+  SeoSlugBusTypeSlugVehicleSlugRoute: typeof SeoSlugBusTypeSlugVehicleSlugRoute
+  SeoSlugRentalBusTypeSlugRoute: typeof SeoSlugRentalBusTypeSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1233,6 +1336,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CustomerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/guides': {
       id: '/guides'
       path: '/guides'
@@ -1240,11 +1350,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GuidesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/locations': {
+      id: '/locations'
+      path: '/locations'
+      fullPath: '/locations'
+      preLoaderRoute: typeof LocationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/login': {
       id: '/login'
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/photo-credits': {
+      id: '/photo-credits'
+      path: '/photo-credits'
+      fullPath: '/photo-credits'
+      preLoaderRoute: typeof PhotoCreditsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/routes': {
@@ -1275,12 +1399,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VendorRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/$seoSlug/$busTypeSlug': {
-      id: '/$seoSlug/$busTypeSlug'
-      path: '/$busTypeSlug'
+    '/$seoSlug_/$busTypeSlug': {
+      id: '/$seoSlug_/$busTypeSlug'
+      path: '/$seoSlug/$busTypeSlug'
       fullPath: '/$seoSlug/$busTypeSlug'
       preLoaderRoute: typeof SeoSlugBusTypeSlugRouteImport
-      parentRoute: typeof SeoSlugRoute
+      parentRoute: typeof rootRouteImport
     }
     '/admin/activity': {
       id: '/admin/activity'
@@ -1338,6 +1462,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminCalendarRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/categories': {
+      id: '/admin/categories'
+      path: '/categories'
+      fullPath: '/admin/categories'
+      preLoaderRoute: typeof AdminCategoriesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/cities': {
+      id: '/admin/cities'
+      path: '/cities'
+      fullPath: '/admin/cities'
+      preLoaderRoute: typeof AdminCitiesRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/cms': {
       id: '/admin/cms'
       path: '/cms'
@@ -1378,6 +1516,13 @@ declare module '@tanstack/react-router' {
       path: '/faqs'
       fullPath: '/admin/faqs'
       preLoaderRoute: typeof AdminFaqsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/leads': {
+      id: '/admin/leads'
+      path: '/leads'
+      fullPath: '/admin/leads'
+      preLoaderRoute: typeof AdminLeadsRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/login': {
@@ -1511,6 +1656,13 @@ declare module '@tanstack/react-router' {
       path: '/payments'
       fullPath: '/b2b/payments'
       preLoaderRoute: typeof B2bPaymentsRouteImport
+      parentRoute: typeof B2bRoute
+    }
+    '/b2b/quotes': {
+      id: '/b2b/quotes'
+      path: '/quotes'
+      fullPath: '/b2b/quotes'
+      preLoaderRoute: typeof B2bQuotesRouteImport
       parentRoute: typeof B2bRoute
     }
     '/b2b/register': {
@@ -1765,28 +1917,22 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VendorRegisterRouteImport
       parentRoute: typeof VendorRoute
     }
-    '/$seoSlug/rental/$busTypeSlug': {
-      id: '/$seoSlug/rental/$busTypeSlug'
-      path: '/rental/$busTypeSlug'
+    '/$seoSlug_/$busTypeSlug_/$vehicleSlug': {
+      id: '/$seoSlug_/$busTypeSlug_/$vehicleSlug'
+      path: '/$seoSlug/$busTypeSlug/$vehicleSlug'
+      fullPath: '/$seoSlug/$busTypeSlug/$vehicleSlug'
+      preLoaderRoute: typeof SeoSlugBusTypeSlugVehicleSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$seoSlug_/rental/$busTypeSlug': {
+      id: '/$seoSlug_/rental/$busTypeSlug'
+      path: '/$seoSlug/rental/$busTypeSlug'
       fullPath: '/$seoSlug/rental/$busTypeSlug'
       preLoaderRoute: typeof SeoSlugRentalBusTypeSlugRouteImport
-      parentRoute: typeof SeoSlugRoute
+      parentRoute: typeof rootRouteImport
     }
   }
 }
-
-interface SeoSlugRouteChildren {
-  SeoSlugBusTypeSlugRoute: typeof SeoSlugBusTypeSlugRoute
-  SeoSlugRentalBusTypeSlugRoute: typeof SeoSlugRentalBusTypeSlugRoute
-}
-
-const SeoSlugRouteChildren: SeoSlugRouteChildren = {
-  SeoSlugBusTypeSlugRoute: SeoSlugBusTypeSlugRoute,
-  SeoSlugRentalBusTypeSlugRoute: SeoSlugRentalBusTypeSlugRoute,
-}
-
-const SeoSlugRouteWithChildren =
-  SeoSlugRoute._addFileChildren(SeoSlugRouteChildren)
 
 interface AdminRouteChildren {
   AdminActivityRoute: typeof AdminActivityRoute
@@ -1797,12 +1943,15 @@ interface AdminRouteChildren {
   AdminBlogsRoute: typeof AdminBlogsRoute
   AdminBookingsRoute: typeof AdminBookingsRoute
   AdminCalendarRoute: typeof AdminCalendarRoute
+  AdminCategoriesRoute: typeof AdminCategoriesRoute
+  AdminCitiesRoute: typeof AdminCitiesRoute
   AdminCmsRoute: typeof AdminCmsRoute
   AdminCompaniesRoute: typeof AdminCompaniesRoute
   AdminCustomersRoute: typeof AdminCustomersRoute
   AdminDashboardRoute: typeof AdminDashboardRoute
   AdminDriversRoute: typeof AdminDriversRoute
   AdminFaqsRoute: typeof AdminFaqsRoute
+  AdminLeadsRoute: typeof AdminLeadsRoute
   AdminLoginRoute: typeof AdminLoginRoute
   AdminNotificationsRoute: typeof AdminNotificationsRoute
   AdminOffersRoute: typeof AdminOffersRoute
@@ -1825,12 +1974,15 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminBlogsRoute: AdminBlogsRoute,
   AdminBookingsRoute: AdminBookingsRoute,
   AdminCalendarRoute: AdminCalendarRoute,
+  AdminCategoriesRoute: AdminCategoriesRoute,
+  AdminCitiesRoute: AdminCitiesRoute,
   AdminCmsRoute: AdminCmsRoute,
   AdminCompaniesRoute: AdminCompaniesRoute,
   AdminCustomersRoute: AdminCustomersRoute,
   AdminDashboardRoute: AdminDashboardRoute,
   AdminDriversRoute: AdminDriversRoute,
   AdminFaqsRoute: AdminFaqsRoute,
+  AdminLeadsRoute: AdminLeadsRoute,
   AdminLoginRoute: AdminLoginRoute,
   AdminNotificationsRoute: AdminNotificationsRoute,
   AdminOffersRoute: AdminOffersRoute,
@@ -1854,6 +2006,7 @@ interface B2bRouteChildren {
   B2bFavouritesRoute: typeof B2bFavouritesRoute
   B2bInvoicesRoute: typeof B2bInvoicesRoute
   B2bPaymentsRoute: typeof B2bPaymentsRoute
+  B2bQuotesRoute: typeof B2bQuotesRoute
   B2bRegisterRoute: typeof B2bRegisterRoute
   B2bTripsRoute: typeof B2bTripsRoute
   B2bWalletRoute: typeof B2bWalletRoute
@@ -1867,6 +2020,7 @@ const B2bRouteChildren: B2bRouteChildren = {
   B2bFavouritesRoute: B2bFavouritesRoute,
   B2bInvoicesRoute: B2bInvoicesRoute,
   B2bPaymentsRoute: B2bPaymentsRoute,
+  B2bQuotesRoute: B2bQuotesRoute,
   B2bRegisterRoute: B2bRegisterRoute,
   B2bTripsRoute: B2bTripsRoute,
   B2bWalletRoute: B2bWalletRoute,
@@ -1963,7 +2117,7 @@ const VendorRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  SeoSlugRoute: SeoSlugRouteWithChildren,
+  SeoSlugRoute: SeoSlugRoute,
   AboutRoute: AboutRoute,
   AdminRoute: AdminRouteWithChildren,
   B2bRoute: B2bRouteWithChildren,
@@ -1975,12 +2129,16 @@ const rootRouteChildren: RootRouteChildren = {
   BusTypesForHireRoute: BusTypesForHireRoute,
   ContactRoute: ContactRoute,
   CustomerRoute: CustomerRouteWithChildren,
+  ForgotPasswordRoute: ForgotPasswordRoute,
   GuidesRoute: GuidesRoute,
+  LocationsRoute: LocationsRoute,
   LoginRoute: LoginRoute,
+  PhotoCreditsRoute: PhotoCreditsRoute,
   RoutesRoute: RoutesRoute,
   SignupRoute: SignupRoute,
   SitemapRoute: SitemapRoute,
   VendorRoute: VendorRouteWithChildren,
+  SeoSlugBusTypeSlugRoute: SeoSlugBusTypeSlugRoute,
   AgentLoginRoute: AgentLoginRoute,
   CorporateSlugRoute: CorporateSlugRoute,
   IndustriesSlugRoute: IndustriesSlugRoute,
@@ -1990,6 +2148,8 @@ const rootRouteChildren: RootRouteChildren = {
   CorporateIndexRoute: CorporateIndexRoute,
   IndustriesIndexRoute: IndustriesIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
+  SeoSlugBusTypeSlugVehicleSlugRoute: SeoSlugBusTypeSlugVehicleSlugRoute,
+  SeoSlugRentalBusTypeSlugRoute: SeoSlugRentalBusTypeSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
