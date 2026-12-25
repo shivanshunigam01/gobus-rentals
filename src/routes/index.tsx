@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { CarFront, IndianRupee, MapPinned, Phone, ReceiptText, ShieldCheck, UserRound } from "lucide-react";
+import { CarFront, MapPinned, Phone, ShieldCheck, UserRound } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -16,10 +16,10 @@ import { buildPageMeta } from "@/lib/seo/buildMeta";
 import { faqPageSchema } from "@/lib/seo/schemas";
 
 const faqs = [
-  { question: "How do I book a bus or car?", answer: "Type your pickup and drop address, choose the date and pick a vehicle. You see the full fare with GST, then confirm by paying a part of it online." },
-  { question: "Can I talk to someone before paying?", answer: `Yes. Send your trip as a request and we call you with a price, or call ${COMPANY.contactPhoneDisplay} any time.` },
+  { question: "How do I book a bus or car?", answer: "Type your pickup and drop address, choose the date and pick a vehicle, then send a free request. Our team calls you to confirm the trip." },
+  { question: "Can I talk to someone before paying?", answer: `Yes. Every booking starts with a request. We call you to confirm details, or call ${COMPANY.contactPhoneDisplay} any time.` },
   { question: "Which vehicles can I book?", answer: "Hatchbacks, sedans, SUVs, premium and electric cars, tempo travellers, Force Urbania, mini buses, and Volvo, Scania and sleeper coaches. All come with a driver." },
-  { question: "What is included in the fare?", answer: "The vehicle, driver, driver allowance and fuel for the planned distance. Toll, parking, state entry tax and extra distance are paid as used." },
+  { question: "What is included?", answer: "The vehicle and driver for your planned trip. Toll, parking, state entry tax and extra distance are confirmed with you before travel." },
   { question: "Do you arrange transport for companies?", answer: "Yes. We handle employee pickup and drop, events and monthly contracts with GST invoices. Open a business account to manage trips for your team." },
 ];
 
@@ -35,7 +35,7 @@ export const Route = createFileRoute("/")({
   head: () => {
     const { meta, links } = buildPageMeta({
       title: "Bus, Tempo Traveller & Taxi Rental in India",
-      description: "Book luxury buses, tempo travellers, Urbania and taxis with driver across India. Enter pickup and drop, see the fare with GST and pay online.",
+      description: "Book luxury buses, tempo travellers, Urbania and taxis with driver across India. Enter pickup and drop, send a free request, and we will call you.",
       path: "/",
       keywords: "luxury bus rental, bus rental in India, tempo traveller on rent, Urbania rental, taxi booking, corporate bus rental",
     });
@@ -65,7 +65,7 @@ function Home() {
             <h1 className="max-w-[17ch] text-balance font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
               Buses, vans and cars with a driver, anywhere in India
             </h1>
-            <p className="mt-4 max-w-[46ch] text-lg text-white/90">Tell us where you are going. See the full fare, then book online.</p>
+            <p className="mt-4 max-w-[46ch] text-lg text-white/90">Tell us where you are going. Send a free request and we will call you.</p>
             <TripSearch className="mt-8 border-0" />
           </div>
         </section>
@@ -74,9 +74,9 @@ function Home() {
           <ul className={`${wrap} grid grid-cols-2 gap-x-6 gap-y-5 py-6 lg:grid-cols-4`}>
             {(
               [
-                [ReceiptText, "Full fare before you pay", "GST included"],
-                [UserRound, "Driver included", "With every vehicle"],
-                [ShieldCheck, "Secure payment", "Through Razorpay"],
+                [UserRound, "We call you back", "Before any payment"],
+                [CarFront, "Driver included", "With every vehicle"],
+                [ShieldCheck, "Verified fleet", "Across India"],
                 [Phone, "Talk to a person", COMPANY.contactPhoneDisplay],
               ] as const
             ).map(([Icon, title, text]) => (
@@ -123,7 +123,7 @@ function Home() {
         </section>
 
         <section className={`${wrap} py-14 sm:py-16`}>
-          <SectionTitle title="Start from your city" text="Each city page has vehicles, fares, the nearest airport and station, and places to see." />
+          <SectionTitle title="Start from your city" text="Each city page has vehicles, the nearest airport and station, and places to see." />
           <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {citiesLoading ? <CardSkeletons count={8} /> : null}
             {photoCities.map((c) => (
@@ -142,8 +142,8 @@ function Home() {
               {(
                 [
                   [MapPinned, "Enter your trip", "Pickup address, drop address, date and number of people."],
-                  [CarFront, "Choose a vehicle", "Compare vehicles for your route. Each one shows the full fare with GST."],
-                  [IndianRupee, "Pay a part and travel", "Confirm online with Razorpay. We share driver details before your trip."],
+                  [CarFront, "Choose a vehicle", "Compare vehicles for your route and pick what fits your group."],
+                  [Phone, "We confirm with you", "Send a free request. Our team calls you before any payment."],
                 ] as const
               ).map(([Icon, title, text], i) => (
                 <li key={title} className="rounded-2xl border border-border bg-background p-6">

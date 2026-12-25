@@ -52,7 +52,7 @@ export function TripSearch({ defaultFrom = "", category, vehicle, fixedKind, cla
     >
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         {fixedKind ? (
-          <p className="font-display text-lg font-semibold">Check your fare</p>
+          <p className="font-display text-lg font-semibold">Request a quote</p>
         ) : (
           <div className="flex rounded-lg bg-secondary p-1" role="group" aria-label="Vehicle type">
             {(
@@ -115,7 +115,7 @@ export function TripSearch({ defaultFrom = "", category, vehicle, fixedKind, cla
           <input id={`${id}-pax`} type="number" inputMode="numeric" min={1} max={2000} placeholder="e.g. 12" value={pax} onChange={(e) => setPax(e.target.value)} className={fieldClass} />
         </div>
         <Button type="submit" size="lg" className="h-12 self-end px-6 text-base font-semibold md:col-span-2 lg:col-span-1">
-          See fares <ArrowRight className="h-4 w-4" aria-hidden />
+          Request quote <ArrowRight className="h-4 w-4" aria-hidden />
         </Button>
       </div>
     </form>

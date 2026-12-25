@@ -46,7 +46,7 @@ let companySettings = {
     "Kartar Travels Private Limited is a trusted luxury bus rental service provider since 2018, offering Volvo, Mercedes-Benz, seater and sleeper buses for comfortable journeys. We are committed to delivering safe, reliable, and premium travel experiences across North India at the best prices.",
   operatingLocations:
     "Chandigarh, Mohali, Panchkula, Delhi, Punjab, Haryana, Himachal Pradesh & North regions",
-  contactPhone: "7380027100",
+  contactPhone: "7380027102",
   contactEmail: "kartartravelsltd@gmail.com",
   gstNumber: "GSTIN on invoice — configure in Admin Settings",
   gstEnabled: true,

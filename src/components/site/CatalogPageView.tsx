@@ -126,7 +126,7 @@ export function CatalogPageView({ page: p }: Readonly<{ page: CatalogPage }>) {
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Button asChild size="lg" className="h-12 px-6 text-base">
                     <Link to="/book" search={{ from: city?.name, cat: category?.slug, vehicle: vehicle?.slug }}>
-                      {category?.bookingMode === "quote" || p.type === "city-industry" ? "Get a price" : "Check fare & book"}
+                      Request a quote
                     </Link>
                   </Button>
                   <Button asChild size="lg" variant="outline" className="h-12 px-5 text-base">
@@ -170,7 +170,7 @@ export function CatalogPageView({ page: p }: Readonly<{ page: CatalogPage }>) {
           <Section>
             <SectionTitle
               title={vehicle ? `Other options${city ? ` in ${city.name}` : ""}` : `Vehicles you can book${city ? ` in ${city.name}` : ""}`}
-              text={vehicle ? undefined : "Enter your trip to see the full fare with GST before you pay."}
+              text={vehicle ? undefined : "Enter your trip and send a free request. We will call you to confirm."}
             />
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {vans.map((v) => (
@@ -182,7 +182,7 @@ export function CatalogPageView({ page: p }: Readonly<{ page: CatalogPage }>) {
 
         {p.type === "city" && p.categories ? (
           <Section tint>
-            <SectionTitle title={`Everything you can book in ${city!.name}`} text="Open any option to see vehicles and fares for it." />
+            <SectionTitle title={`Everything you can book in ${city!.name}`} text="Open any option to see vehicles and send a booking request." />
             <div className="space-y-8">
               {GROUPS.map((g) => (
                 <div key={g}>

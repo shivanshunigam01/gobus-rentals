@@ -7,9 +7,9 @@ export const COMPANY = {
     "Kartar Travels Private Limited is a trusted luxury bus rental service provider since 2018, offering Volvo, Mercedes-Benz, seater and sleeper buses for comfortable journeys. We are committed to delivering safe, reliable, and premium travel experiences across all major cities in India at the best prices.",
   operatingLocations:
     "Delhi, Mumbai, Bengaluru, Hyderabad, Pune, Jaipur, Chandigarh and cities across India",
-  contactPhone: "7380027100",
-  contactPhoneDisplay: "+91 73800 27100",
-  whatsappE164: "917380027100",
+  contactPhone: "7380027102",
+  contactPhoneDisplay: "+91 73800 27102",
+  whatsappE164: "917380027102",
   instagramUrl: "https://www.instagram.com/luxurybusrental?lqvp=MndweWxndHVibmJx&utm_source=qr",
   contactEmail: "kartartravelsltd@gmail.com",
   gstNumber: "GSTIN will appear on tax invoice (update in Admin → Settings).",

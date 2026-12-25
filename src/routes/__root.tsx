@@ -45,7 +45,7 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Buses, tempo travellers, Urbania and taxis with driver across India. See the fare with GST and book online.",
+          "Buses, tempo travellers, Urbania and taxis with driver across India. Send a free booking request and we will call you.",
       },
       { name: "author", content: "Kartar Travels Private Limited" },
       {

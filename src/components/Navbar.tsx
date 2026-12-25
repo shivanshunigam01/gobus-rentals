@@ -16,7 +16,7 @@ type MenuSection = { title: string; items: MenuItem[] };
 
 const MENUS = [
   { key: "bus", label: "Buses & vans", more: { to: "/bus-types-for-hire", label: "Compare all bus types" } },
-  { key: "car", label: "Cars & taxis", more: { to: "/book", label: "Check a taxi fare" } },
+  { key: "car", label: "Cars & taxis", more: { to: "/book", label: "Book a taxi" } },
   { key: "service", label: "Services", more: { to: "/industries", label: "Staff and industry transport" } },
   { key: "city", label: "Cities", more: { to: "/locations", label: "See all cities" } },
 ] as const;

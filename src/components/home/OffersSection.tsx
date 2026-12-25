@@ -51,11 +51,8 @@ export function OffersSection() {
               <div className="p-4">
                 <h3 className="font-medium text-foreground group-hover:text-primary">{o.title}</h3>
                 {o.description ? <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{o.description}</p> : null}
-                {o.type === "coupon" ? (
-                  <p className="mt-2 text-xs font-medium text-primary">
-                    Code {o.code}
-                    {o.discountType === "percent" ? ` · ${o.discountValue}% off` : o.discountType === "flat" ? ` · ₹${o.discountValue} off` : ""}
-                  </p>
+                {o.type === "coupon" && o.code ? (
+                  <p className="mt-2 text-xs font-medium text-primary">Code {o.code}</p>
                 ) : null}
               </div>
             </a>

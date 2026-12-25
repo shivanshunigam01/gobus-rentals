@@ -54,7 +54,7 @@ export function VehicleCard({ vehicle, to }: Readonly<{ vehicle: Vehicle; to: st
           </p>
         ) : null}
         <p className="mt-auto flex items-center gap-1 pt-2 text-sm font-semibold text-primary">
-          {vehicle.onlineFare ? "Check trip fare" : "Get a price"}
+          Request a quote
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
         </p>
       </div>

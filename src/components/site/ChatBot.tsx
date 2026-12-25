@@ -26,7 +26,7 @@ const T = {
     name: "What is your name?",
     phone: "Your 10 digit mobile number?",
     summary: "Please check your trip:",
-    sent: "Done! Our team will call you soon with the price.",
+    sent: "Done! Our team will call you soon to confirm your trip.",
     badPhone: "That number does not look right. Please type a 10 digit mobile number.",
     badPax: "Please type the number of people, like 12.",
     notFound: "I did not find that. Please choose from the buttons.",
@@ -37,7 +37,7 @@ const T = {
     oneway: "One way",
     round: "Round trip",
     send: "Send request",
-    pay: "See fares and pay online",
+    pay: "Continue on the book page",
     restart: "Start again",
     more: "Show all",
     type: "Type your answer",
@@ -58,7 +58,7 @@ const T = {
     name: "आपका नाम?",
     phone: "आपका 10 अंकों का मोबाइल नंबर?",
     summary: "कृपया अपनी यात्रा देख लें:",
-    sent: "हो गया! हमारी टीम जल्दी ही कीमत के साथ आपको कॉल करेगी।",
+    sent: "हो गया! हमारी टीम जल्दी ही आपको कॉल करके ट्रिप कन्फर्म करेगी।",
     badPhone: "नंबर सही नहीं लग रहा। कृपया 10 अंकों का मोबाइल नंबर लिखें।",
     badPax: "कृपया लोगों की संख्या लिखें, जैसे 12।",
     notFound: "यह नहीं मिला। कृपया नीचे से चुनें।",
@@ -69,7 +69,7 @@ const T = {
     oneway: "एक तरफ़",
     round: "आना-जाना",
     send: "रिक्वेस्ट भेजें",
-    pay: "किराया देखें और ऑनलाइन पेमेंट करें",
+    pay: "बुक पेज पर जारी रखें",
     restart: "फिर से शुरू करें",
     more: "सभी देखें",
     type: "अपना जवाब लिखें",
@@ -222,7 +222,7 @@ export default function ChatBot({ onClose }: Readonly<{ onClose: () => void }>) 
     void navigate({ to: "/book", search: { from: a.from, to: a.to, date: a.date, ret: a.ret, trip: a.trip, pax: a.pax, cat: a.category } });
   };
 
-  const canPay = catalog?.categories.find((c) => c.slug === a.category)?.bookingMode === "instant";
+  const canPay = false;
   const typed = !["trip", "date", "ret", "summary", "sent"].includes(step);
   const rows: [string, string | number | undefined][] = [
     [t.labels.need, a.categoryName],

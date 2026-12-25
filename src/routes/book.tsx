@@ -25,9 +25,9 @@ export const Route = createFileRoute("/book")({
   head: () =>
     buildPageMeta({
       title: "Book a Bus, Tempo Traveller or Taxi Online",
-      description: "Enter pickup and drop address, see the fare with GST for every vehicle, and confirm your booking online with a part payment.",
+      description: "Enter pickup and drop address, choose a vehicle, and send a free booking request. Our team will call you to confirm your trip.",
       path: "/book",
-      keywords: "book bus online, tempo traveller booking, bus rental price, taxi booking India",
+      keywords: "book bus online, tempo traveller booking, bus rental quote, taxi booking India",
     }),
   component: BookPage,
 });
@@ -39,7 +39,7 @@ function BookPage() {
       <Navbar />
       <main className="mx-auto max-w-3xl px-4 pb-20 pt-24 sm:px-6">
         <h1 className="font-display text-3xl font-bold tracking-tight">Book your trip</h1>
-        <p className="mb-6 mt-2 text-muted-foreground">Three short steps. You see the full fare before you pay.</p>
+        <p className="mb-6 mt-2 text-muted-foreground">Tell us your trip details. We will call you to confirm before any payment.</p>
         <BookTrip key={JSON.stringify(search)} search={search} />
       </main>
       <Footer />
